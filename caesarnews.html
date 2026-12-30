@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAESAR NEWS – Acta Diurna Digitală a Imperiumului</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-void: #090807;
+            --bg-marble: #120f0d;
+            --bg-card: #191410;
+            --bg-card-hover: #211a14;
+            --gold-bright: #f5d47a;
+            --gold-mid: #c59b38;
+            --gold-dark: #6e4f12;
+            --crimson: #8e1919;
+            --crimson-glow: rgba(142, 25, 25, 0.45);
+            --parchment: #efe2ca;
+            --text-soft: #cbbba2;
+            --text-muted: #8f7e68;
+
+            --tag-politica: #7b2cbf;
+            --tag-razboi: #b22222;
+            --tag-stiinta: #1d6f8a;
+            --tag-economie: #2d7a46;
+            --tag-monden: #c47d1e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 50% -10%, rgba(142, 25, 25, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 30%, rgba(197, 155, 56, 0.08) 0%, transparent 40%),
+                var(--bg-void);
+            color: var(--parchment);
+            font-family: 'Crimson Text', Georgia, serif;
+            min-height: 100vh;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* TICKER BREAKING NEWS */
+        .breaking-bar {
+            background: linear-gradient(90deg, #590d0d 0%, #8e1919 50%, #590d0d 100%);
+            border-bottom: 1px solid var(--gold-mid);
+            display: flex;
+            align-items: center;
+            height: 36px;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .breaking-label {
+            background: #2b0606;
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 0 18px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-right: 1px solid var(--gold-mid);
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .ticker-wrap {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 38s linear infinite;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff3d6;
+            letter-spacing: 0.4px;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ANTET CINEMATIC */
+        .hero-header {
+            background: linear-gradient(180deg, rgba(24, 18, 14, 0.96) 0%, rgba(12, 10, 8, 0.98) 100%);
+            border-bottom: 2px solid var(--gold-mid);
+            padding: 34px 20px 26px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 5px;
+            color: var(--gold-mid);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            letter-spacing: 6px;
+            background: linear-gradient(180deg, #fff5d1 0%, #e0b148 52%, #8a6012 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 6px 26px rgba(197, 155, 56, 0.25);
+        }
+
+        .hero-sub {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-soft);
+            margin-top: 6px;
+        }
+
+        /* BARA DE CĂUTARE ȘI INFO */
+        .feed-controls {
+            max-width: 980px;
+            margin: 26px auto 10px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            background: #14100d;
+            border: 1px solid var(--gold-dark);
+            color: var(--parchment);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 14px rgba(245, 212, 122, 0.2);
+        }
+
+        .article-count {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            color: var(--gold-mid);
+        }
+
+        /* FEED VERTICAL UNIC */
+        .news-feed {
+            max-width: 980px;
+            margin: 18px auto 80px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .news-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #130f0c 100%);
+            border: 1px solid rgba(197, 155, 56, 0.28);
+            border-left: 4px solid var(--gold-mid);
+            padding: 22px 26px;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px) translateX(4px);
+            border-color: var(--gold-bright);
+            background: linear-gradient(135deg, var(--bg-card-hover) 0%, #17120e 100%);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(197, 155, 56, 0.14);
+        }
+
+        .news-card.featured {
+            border-left: 5px solid #c92a2a;
+            background: linear-gradient(135deg, #241312 0%, #150f0d 100%);
+        }
+
+        .card-meta-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tag-badge {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 3px 9px;
+            color: #fff;
+            border-radius: 2px;
+        }
+
+        .tag-politica { background: var(--tag-politica); }
+        .tag-razboi { background: var(--tag-razboi); }
+        .tag-stiinta { background: var(--tag-stiinta); }
+        .tag-economie { background: var(--tag-economie); }
+        .tag-monden { background: var(--tag-monden); }
+
+        .card-date {
+            font-family: 'Cinzel', serif;
+            font-size: 0.76rem;
+            color: var(--gold-mid);
+            letter-spacing: 1px;
+        }
+
+        .card-headline {
+            font-family: 'Cinzel', serif;
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: #fff4d6;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .card-excerpt {
+            font-size: 1.06rem;
+            color: var(--text-soft);
+            margin-bottom: 12px;
+        }
+
+        .card-footer-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(197, 155, 56, 0.14);
+            padding-top: 10px;
+        }
+
+        .read-more {
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* FEREASTRĂ MODALĂ CINEMATICĂ (ARTICOL COMPLET) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 3, 0.88);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 820px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #1b1510 0%, #100d0a 100%);
+            border: 2px solid var(--gold-mid);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(197, 155, 56, 0.18);
+            padding: 36px 40px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #2b0f0f;
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--crimson);
+            color: #fff;
+        }
+
+        .modal-headline {
+            font-family: 'Cinzel', serif;
+            font-size: 1.9rem;
+            color: #fff4d6;
+            line-height: 1.28;
+            margin: 14px 0 10px;
+        }
+
+        .modal-byline {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            color: var(--gold-mid);
+            border-bottom: 1px solid rgba(197, 155, 56, 0.35);
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+        }
+
+        .modal-body p {
+            font-size: 1.18rem;
+            color: #e8dac2;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .modal-quote {
+            border-left: 3px solid var(--gold-bright);
+            background: rgba(197, 155, 56, 0.07);
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.12rem;
+            color: #fff1cf;
+        }
+
+        .modal-comments {
+            margin-top: 28px;
+            border-top: 1px solid rgba(197, 155, 56, 0.3);
+            padding-top: 16px;
+        }
+
+        .modal-comments h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            color: var(--gold-bright);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(197, 155, 56, 0.16);
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .comment-item strong {
+            color: var(--gold-bright);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 640px) {
+            .modal-sheet { padding: 22px; }
+            .modal-headline { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TICKER BREAKING NEWS -->
+    <div class="breaking-bar">
+        <div class="breaking-label">⚡ ULTIMA ORĂ</div>
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                Decret imperial în Expo-Expo: sclavia este abolită în întregul Imperium • Fortăreața din Lacul Haosului a căzut • Cupola de sticlă și oțel a Maestrului Lykon este finalizată • Iulio cel Tâmpit a pierdut sacul cu biscuiți în noroi în timpul „asediului” • Pacea Fluviului semnată cu Marele Rege Vaelen
+            </div>
+        </div>
+    </div>
+
+    <!-- ANTET -->
+    <header class="hero-header">
+        <div class="hero-eyebrow">Acta Diurna Digitală • Expo-Expo</div>
+        <h1 class="hero-title">CAESAR NEWS</h1>
+        <p class="hero-sub">Vocea Oficială a Imperiumului — Informații în timp real din cele Patru Continente</p>
+    </header>
+
+    <!-- CĂUTARE -->
+    <div class="feed-controls">
+        <input type="text" id="news-search" class="search-input" placeholder="Caută în știri (ex: Lykon, Vaelen, Iulio, Dacia, Kemet)..." onkeyup="renderFeed()">
+        <span class="article-count" id="article-count">0 ARTICOLE</span>
+    </div>
+
+    <!-- FEED UNIC -->
+    <main class="news-feed" id="news-feed"></main>
+
+    <!-- MODAL ARTICOL DETALIAT -->
+    <div class="modal-overlay" id="article-modal" onclick="closeModalOutside(event)">
+        <article class="modal-sheet">
+            <button class="close-btn" onclick="closeModal()">✕ ÎNCHIDE</button>
+            <div id="modal-tag-wrap"></div>
+            <h2 class="modal-headline" id="modal-headline"></h2>
+            <div class="modal-byline" id="modal-byline"></div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-comments" id="modal-comments"></div>
+        </article>
+    </div>
+
+    <script>
+        const articles = [
+		{
+                id: 1,
+                featured: true,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul II al Eliberării • Ziua a 14-a a Lunii de Bronz",
+                author: "Marcus Aurelius Scriba, Corespondent din Expo-Expo",
+                headline: "Decret istoric în Expo-Expo: Sclavia este abolită oficial în întregul Imperium",
+                excerpt: "Într-o ședință solemnă a Consiliului Central, Imperator Caesar Stefanos a semnat Edictul Libertății, punând capăt lanțurilor în toate provinciile eliberate.",
+                body: [
+                    "Sub cupola neterminată încă a Forumului din Expo-Expo, mii de cetățeni s-au strâns încă din zori pentru a asista la promulgarea celui mai important document de la căderea vechii tiranii. Edictul Libertății, redactat chiar de Stefanos și contrasemnat de reprezentanții Consiliilor Regionale, interzice vânzarea, cumpărarea sau deținerea de ființe umane ca proprietate.",
+                    "Măsura vine ca o lovitură directă la adresa fostului regim al lui Radu, care își construise depozitele și fortificațiile pe munca forțată a prizonierilor. Conform noii legi, foștii sclavi primesc statutul de cetățeni liberi, dreptul la educație gratuită în școlile imperiale și un lot de pământ sau o ucenicie plătită în atelierele Maestrului Lykon.",
+                    "Negustorii conservatori din porturi au murmurat inițial, temându-se de creșterea costurilor de producție, însă trezoreria imperială a anunțat subvenții pentru achiziția de unelte moderne și animale de povară, pentru a accelera tranziția către o economie bazată pe muncă liberă."
+                ],
+                quote: "„Un imperiu ridicat pe lanțuri se prăbușește la prima furtună. Un imperiu ridicat pe oameni liberi care știu să citească și să lupte pentru casa lor va dăinui o mie de ani.” — Imperator Caesar Stefanos",
+                comments: [
+                    { user: "Gaius_Fierarul (Cartierul de Vest)", text: "În sfârșit! Muncitorii liberi lucrează de două ori mai bine decât cei ținuți cu biciul. Ave Imperator!" },
+                    { user: "Vasilica_Negustoarea", text: "Sper doar să nu crească prețul la fier în prima lună până se așază atelierele." }
+                ]
+            },
+            {
+                id: 2,
+                featured: true,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul I al Eliberării • Ziua a 29-a a Lunii de Fier",
+                author: "Lucius Severus, Reporter de Front",
+                headline: "BREAKING: Fortăreața din Lacul Haosului a căzut; fosta tiranie s-a prăbușit în mare",
+                excerpt: "După un asediu fulgerător coordonat de Stefanos și Titus Corvin, ultimul bastion insular al lui Radu a capitulat fără a fi distrus din temelii.",
+                body: [
+                    "Stindardul Vulturului Imperial flutură de astăzi deasupra zidurilor cenușii ale Fortăreței din Lacul Haosului. Operațiunea, care a durat doar șapte zile, a combinat atacurile amfibii nocturne cu bombardamentul precis al balistelor calibrate de Maestrul Lykon, care au neutralizat turnurile de veghe fără a dărâma depozitele de grâne.",
+                    "Garnizoana lui Radu, obosită de birurile impuse pentru a plăti tributul stepelor și lipsită de motivație, a deschis poarta de est în schimbul garanției că soldații de rând nu vor fi executați. Este prima aplicare pe scară largă a doctrinei *Integratio sine destructione*.",
+                    "Capturarea lacului elimină ultima amenințare navală din Lumea Mică și redeschide rutele comerciale interne către nord și sud."
+                ],
+                quote: "„Zidurile de piatră nu apără un tiran de propria lui nedreptate. Astăzi, Lacul Haosului devine Lacul Păcii.” — Titus Corvin, Magister Militum",
+                comments: [
+                    { user: "Veteranul_Fortului", text: "Cine ar fi crezut acum un an, când eram doar o mână de oameni în Fortul lui Ștefan, că o să luăm lacul într-o săptămână?" },
+                    { user: "Iscoada_Din_Nord", text: "Marele Rege Vaelen nu o să doarmă bine la noapte când va afla că și-a pierdut vasalul." }
+                ]
+            },
+            {
+                id: 3,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul III al Eliberării • Ziua a 3-a a Lunii de Aur",
+                author: "Elena Cartografa, Redactor Știință",
+                headline: "Cupola de sticlă și oțel din Expo-Expo este gata: „Va schimba cerul orașului pentru totdeauna”",
+                excerpt: "După optsprezece luni de calcule geometrice și forjare continuă, ultima grindă a cupolei proiectate de Maestrul Lykon a fost fixată deasupra capitalei.",
+                body: [
+                    "Cerul din Expo-Expo strălucește astăzi altfel. Sub privirile uimite ale câtorva mii de cetățeni, meșterii și inginerii conduși de Maestrul Lykon au coborât schelele de lemn de pe cea mai îndrăzneață structură din istoria cunoscută: o cupolă uriașă din nervuri de oțel și panouri translucide de sticlă groasă.",
+                    "Construcția nu are doar rol estetic sau de prestigiu imperial. Sistemul de fante ventilate permite reglarea temperaturii în interiorul Forumului Central atât în verile toride, cât și în iernile aspre, protejând biblioteca strategică, arhivele și adunările Senatului.",
+                    "Lykon a refuzat să dezvăluie secretul aliajului folosit la îmbinări, dar a confirmat că următorul său proiect vizează extinderea sistemului de încălzire subterană pentru cartierele rezidențiale."
+                ],
+                quote: "„Dacă Cerul ne privește, măcar să ne vadă printr-un acoperiș care nu curge când plouă.” — Maestrul Lykon",
+                comments: [
+                    { user: "Student_Academie", text: "Se vede până de pe Drumul Distrus când bate soarele la apus. E ireal!" },
+                    { user: "Zidarul_Tiberiu", text: "Optsprezece luni de sudoare, dar nepotul meu o să le povestească tuturor că eu am bătut niturile pe arcul de est." }
+                ]
+            },
+            {
+                id: 4,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul III al Eliberării • Ziua a 19-a a Lunii de Aur",
+                author: "Cronicarul Vesel, Rubrica de Satiră",
+                headline: "Incident penibil la granița de sud: Iulio cel Tâmpit a atacat cu bolovani și a scăpat biscuiții în noroi",
+                excerpt: "Autoproclamatul „Împărat al Supremului Imperium” a încercat un asalt nocturn asupra unei stâne părăsite, soldat cu pierderea întregii rezerve alimentare.",
+                body: [
+                    "Rapoartele trimise de patrula de frontieră de lângă Fortul lui Ștefan au stârnit hohote de râs în întreaga redacție. În jurul miezului nopții, Iulio cel Tâmpit, însoțit de aproximativ douăzeci de adepți obosiți, a lansat o ofensivă zgomotoasă împotriva unui deal pe care îl confundase cu un zid de cetate.",
+                    "Potrivit martorilor, Iulio a strigat celebrul său ordin *„Imperium Biscuitus! Khor-ta la masă!”*, moment în care s-a împiedicat de propria pelerină și a răsturnat trei saci cu biscuiți într-o baltă adâncă de noroi. Moralul „armatei” s-a prăbușit instantaneu, iar soldații săi au încercat să spele biscuiții în adăpătoarea cailor înainte de a se retrage.",
+                    "Consiliul Central a decis să nu trimită trupe, considerând că foamea și noroiul sunt deja aliați suficient de eficienți."
+                ],
+                quote: "„Nu ne-am retras! Doar am schimbat tactica ca să uscăm merindele!” — Iulio cel Tâmpit, citat de un prizonier",
+                comments: [
+                    { user: "Brutarul_Expo", text: "Trimiteți-mi rețeta biscuiților, că dacă rezistă la noroi și la atacul lui Iulio, îi vând ca scuturi!" },
+                    { user: "Legionaru_22", text: "Eram de gardă pe deal. N-am râs așa bine de când au vopsit măgarii cu argintiu." }
+                ]
+            },
+            {
+                id: 5,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul II al Eliberării • Ziua a 22-a a Lunii Secerișului",
+                author: "Octavian Trezorierul, Analist Economic",
+                headline: "Drumul Distrus a fost redeschis circulației după reparații record: scad prețurile la grâne",
+                excerpt: "După zece ani de cratere și ambuscade, principala arteră rutieră a Lumii Mici este din nou pavată cu piatră imperială și păzită de patrule.",
+                body: [
+                    "Primele care trase de boi încărcate cu făină, ulei și lână au traversat ieri fără incidente Drumul Distrus, redenumit oficial *Via Imperialis*. Echipele de geniști și muncitori liberi au nivelat vechile cratere, au ridicat podețe de piatră peste torenți și au instalat borne kilometrice din milă în milă.",
+                    "Efectele în piețele din Expo-Expo s-au văzut încă de dimineață: prețul unui sac de grâu a scăzut cu aproape 18%, iar timpii de livrare între Fortul lui Ștefan și capitală s-au redus la jumătate.",
+                    "Negustorii susțin că reabilitarea drumului va aduce cel mai mare boom comercial din ultimul deceniu, atrăgând caravane chiar și din zona Middle."
+                ],
+                quote: "„Pe un drum bun circulă și legiunile, și negustorii, și cărțile. Unde ajunge piatra noastră, ajunge și pacea.” — Administrația Drumurilor Imperiale",
+                comments: [
+                    { user: "Caravanier_Radu", text: "Mi-am salvat cel puțin două roți de căruță pe călătorie. Mulțumim, Expo-Expo!" }
+                ]
+            },
+            {
+                id: 6,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul II al Eliberării • Ziua a 1-a a Lunii de Piatră",
+                author: "Marcus Aurelius Scriba",
+                headline: "Alegeri libere în Consiliile Locale: record de prezență la vot în fostele sate subjugate",
+                excerpt: "Peste 87% dintre cetățenii cu drept de vot și-au ales magistrații locali în prima rundă electorală organizată după reforma administrativă.",
+                body: [
+                    "Piramida administrativă pe trei niveluri a trecut ieri primul său mare test democratic. În peste patruzeci de așezări din jurul Expo-Expo și al Fortului lui Ștefan, cetățenii s-au prezentat la urne pentru a-și desemna reprezentanții din Consiliile Locale.",
+                    "Noii magistrați vor avea în atribuții întreținerea drumurilor secundare, gestionarea magaziilor de hrană și organizarea școlilor primare. Alegerea lor prin vot direct limitează abuzurile vechilor colectori de biruri numiți odinioară de Radu.",
+                    "Observatorii trimiși de Consiliul Central au confirmat că procesul s-a desfășurat în liniște, fără incidente majore."
+                ],
+                quote: "„Când omul își alege singur administratorul satului, nu mai caută motive să se răscoale împotriva capitalei.” — Raportul Comisiei Electorale",
+                comments: [
+                    { user: "Cetatean_Vale", text: "Prima oară în viață când m-a întrebat cineva cine vreau să ne conducă satul." }
+                ]
+            },
+            {
+                id: 7,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul II al Eliberării • Ziua a 10-a a Lunii de Fier",
+                author: "Lucius Severus, Reporter de Front",
+                headline: "Interviu exclusiv cu Titus Corvin: cum funcționează noua formație defensivă Testudo",
+                excerpt: "Magister Militum explică de ce zidul compact de scuturi rectangulare face aproape inutile săgețile din stepă și proiectilele grele.",
+                body: [
+                    "Într-un interviu acordat în poligonul militar din afara capitalei, generalul Titus Corvin a demonstrat eficiența celei mai noi doctrine tactice a Imperiumului: formația *Testudo* (Țestoasa).",
+                    "La comanda *„Testudo! Tenete lineam!”*, primele rânduri ale cohortei își unesc scuturile grele în față, în timp ce rândurile din spate le ridică deasupra capului, formând o carapace continuă de lemn și fier. În timpul testului, o ploaie simulată de două sute de săgeți a ricoșat fără să rănească niciun legionar.",
+                    "Potrivit lui Corvin, formația este răspunsul direct la tacticile de hărțuire ale arcașilor călare conduși de Marele Rege Vaelen."
+                ],
+                quote: "„O singură săgeată nu oprește un zid de oțel. Disciplina salvează mai multe vieți decât orice armură scumpă.” — Titus Corvin",
+                comments: [
+                    { user: "Centurion_IV", text: "E greu de ținut ritmul la marș sub carapace, dar când plouă cu săgeți îți iubești scutul mai mult ca orice!" }
+                ]
+            },
+            {
+                id: 8,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul III al Eliberării • Ziua a 11-a a Lunii de Fier",
+                author: "Elena Cartografa",
+                headline: "Arbaleta cu repetiție a trecut ultimele teste din poligon; legiunile primesc primul lot",
+                excerpt: "Invenția Maestrului Lykon permite tragerea a cinci proiectile succesive fără reîncărcare manuală lentă.",
+                body: [
+                    "Atelierele din Expo-Expo au încheiat cu succes faza experimentală a arbaletei cu repetiție. Dotată cu o magazie verticală de lemn și un mecanism ingenios cu pârghie, arma permite unui singur trăgător să lanseze o salvă de cinci săgeți scurte cu vârf perforant în mai puțin de zece secunde.",
+                    "Primele optzeci de exemplare vor fi distribuite subunităților de elită care păzesc trecătorile de la graniță și zidurile din Lacul Haosului.",
+                    "Specialiștii militari estimează că noua armă va schimba complet echilibrul în luptele de asediu."
+                ],
+                quote: "„Precizia unui arcaș de elită, dar cu ritmul unei furtuni.” — Maestrul Lykon, în fața Senatului",
+                comments: [
+                    { user: "Inginer_Atelier", text: "Cel mai greu a fost să standardizăm dimensiunea săgeților. Dacă una e cu un milimetru strâmbă, se blochează pârghia." }
+                ]
+            },
+            {
+                id: 9,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul IV al Eliberării • Ziua a 7-a a Lunii de Aur",
+                author: "Octavian Trezorierul",
+                headline: "Helena Cassia semnează Tratatul Mirodeniilor cu Pământurile Aride: ce mărfuri noi ajung în port",
+                excerpt: "Flota imperială a deschis prima rută maritimă permanentă către sud, aducând piper, tămâie, mătase și sticlă colorată.",
+                body: [
+                    "După o expediție navală care a durat două luni, amiralul Helena Cassia s-a întors în porturile Imperiumului cu navele încărcate până la refuz și cu un tratat comercial istoric parafat.",
+                    "Acordul garantează taxe vamale reduse pentru corăbiile imperiale și protecție reciprocă împotriva piraților. În schimb, Expo-Expo va exporta unelte de fier, arbalete, sticlă transparentă și cărți de strategie.",
+                    "Comercianții locali se așteaptă ca prețul mirodeniilor exotice să scadă la jumătate până la sfârșitul toamnei."
+                ],
+                quote: "„Marea nu mai este o graniță care ne desparte, ci un drum pavat cu valuri.” — Amiralul Helena Cassia",
+                comments: [
+                    { user: "Bucatarul_Imperial", text: "În sfârșit nu mai trebuie să plătesc un sac de galbeni pentru un pumn de piper!" }
+                ]
+            },
+            {
+                id: 10,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul IV al Eliberării • Ziua a 18-a a Lunii Secerișului",
+                author: "Cronicarul Vesel",
+                headline: "EXCLUSIV: Statuia lui Iulio sculptată în unt s-a topit complet în prima zi de caniculă",
+                excerpt: "Monumentul ridicat de rebeli în mijlocul taberei lor din mlaștină a rezistat exact patru ore sub soarele de amiază.",
+                body: [
+                    "Dorind să rivalizeze cu statuile de marmură și bronz din Expo-Expo, Iulio cel Tâmpit a ordonat adepților săi să strângă tot untul din satele vecine și să îi ridice un bust măreț în centrul taberei sale.",
+                    "Sculptorul — un bucătar care nu mai văzuse niciodată o daltă — a finalizat opera la răsărit, însă odată ce temperatura a depășit treizeci de grade la umbră, „nasul imperial” a alunecat primul în iarbă, urmat rapid de coroană și umeri.",
+                    "Conform martorilor, Iulio a decretat zi de doliu, iar apoi câinii din tabără au curățat complet soclul de lemn până la apus."
+                ],
+                quote: "„A fost un sabotaj al soarelui! Cred că Maestrul Lykon a pus o lupă mare pe cer!” — Iulio cel Tâmpit",
+                comments: [
+                    { user: "Petricus_Savantu", text: "Nu știu dacă să râd sau să plâng pentru tot untul ăla bun risipit." },
+                    { user: "Cetatean_Expo", text: "Propun să-l sculptăm în gheață data viitoare. Poate ține cinci ore." }
+                ]
+            },
+			{
+                id: 11,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul IV al Eliberării • Ziua a 2-a a Lunii de Piatră",
+                author: "Marcus Aurelius Scriba",
+                headline: "Marele Panteon din Expo-Expo își deschide porțile: altare comune pentru zeii tuturor popoarelor",
+                excerpt: "În premieră pe cele patru continente, un templu monumental găzduiește simultan cultul imperial, Zamolxion, Stejarul Sacru și zeitățile fluviului Kemet.",
+                body: [
+                    "La poalele Cupolei Centrale, Marele Panteon din Expo-Expo a fost inaugurat ieri printr-o ceremonie la care au participat preoți din toate provinciile și din regatele aliate. Construcția rotundă, sprijinită pe douăzeci și patru de coloane de marmură, are șapte nișe egale — câte una pentru fiecare mare tradiție spirituală a lumii cunoscute.",
+                    "Decizia lui Stefanos de a nu impune o singură religie, ci de a integra zeii tuturor popoarelor într-un spațiu comun, a fost salutată de diplomații daci și kemetieni ca un gest rar de înțelepciune politică. Fiecare delegație și-a adus propriile simboluri sacre: lupul dacic, ramura de stejar nordic și crucea Ankh din Kemet.",
+                    "Conform edictului senatorial, oricine insultă un altar din Panteon va fi judecat pentru tulburarea păcii civile."
+                ],
+                quote: "„Dacă oamenii se roagă sub același acoperiș, e mult mai greu să-și scoată săbiile unii la alții.” — Marele Preot al Panteonului Unit",
+                comments: [
+                    { user: "Dac_Din_Carpati", text: "Zamolxion are loc de cinste la răsărit. Respect pentru Expo-Expo!" },
+                    { user: "Scepticul_Agorei", text: "Să vedem cât ține armonia când vine iarna și se termină tămâia." }
+                ]
+            },
+            {
+                id: 12,
+                featured: true,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul IV al Eliberării • Ziua a 25-a a Lunii de Fier",
+                author: "Lucius Severus, Reporter de Front",
+                headline: "Alertă pe stepă: iscoadele raportează mișcări de arcași călare ai Marelui Rege Vaelen",
+                excerpt: "Peste o mie de călăreți nomazi au fost observați la est de granița fortificată, semn că Marele Rege pregătește o nouă ofensivă de uzură.",
+                body: [
+                    "Călăreții de recunoaștere ai Imperiumului au sosit în această dimineață în Expo-Expo cu caii acoperiți de spumă și cu depeșe sigilate pentru Consiliul Central. Potrivit rapoartelor, detașamente rapide de arcași călare din Imperiul Stepelor au început să se concentreze de-a lungul văii răsăritene, exact acolo unde a început fosta invazie împotriva lui Radu.",
+                    "Tacticile lui Vaelen sunt bine cunoscute: nu caută o luptă frontală decisivă, ci încearcă să atragă legiunile grele în câmpie prin retrageri simulate (*Gash-at!*), pentru a le epuiza rezervele de apă și a le lovi din flanc.",
+                    "Titus Corvin a ordonat dublarea garnizoanelor de la graniță și pregătirea carelor cu abur ale Maestrului Lykon pentru sprijin logistic."
+                ],
+                quote: "„Vaelen a uitat un lucru: noi nu mai suntem armata dezorganizată a lui Radu. Îl așteptăm cu arbaletele încărcate.” — Titus Corvin",
+                comments: [
+                    { user: "Veteran_Vestic", text: "Nu vă luați după ei când fug! E capcană veche de când lumea." }
+                ]
+            },
+            {
+                id: 13,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul IV al Eliberării • Ziua a 9-a a Lunii de Bronz",
+                author: "Elena Cartografa",
+                headline: "Apeductele noi și veceurile cu apă curentă au fost instalate în trei cartiere noi ale capitalei",
+                excerpt: "Proiectul de igienă publică al Imperiumului elimină riscul epidemiilor și ridică standardul de viață din Expo-Expo la un nivel nemaiîntâlnit.",
+                body: [
+                    "Trei cartiere muncitorești din nordul și vestul Expo-Expo au fost racordate ieri la rețeaua principală de apeducte de piatră și conducte de ceramică etanșă. Pentru prima dată în istoria continentului, mii de familii de rând au acces zilnic la apă curată și la latrine publice cu flux continuu de apă.",
+                    "Medicii imperiali susțin că rata bolilor de sezon a scăzut deja cu peste 60% în zonele unde sistemul funcționează de un an. Proiectul urmează să fie extins și în Fortul lui Ștefan înainte de sfârșitul toamnei.",
+                    "În contrast total, rapoartele spionilor din tabăra rebelă a lui Iulio cel Tâmpit vorbesc despre fântâni contaminate și dezastre sanitare săptămânale."
+                ],
+                quote: "„Adevărata civilizație nu se măsoară doar în săbii, ci și în cât de curată e apa din casa cetățeanului.” — Maestrul Lykon",
+                comments: [
+                    { user: "Mama_Din_Nord", text: "Nu mai trebuie să mergem cu gălețile până la râu pe ploaie. E un miracol!" }
+                ]
+            },
+            {
+                id: 14,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul V al Eliberării • Ziua a 12-a a Lunii de Aur",
+                author: "Octavian Trezorierul",
+                headline: "Bilanțul alfabetizării în Imperium: 95% dintre cetățeni știu să scrie și să citească",
+                excerpt: "Recensământul anual confirmă succesul școlilor publice gratuite și prăpastia uriașă față de teritoriile controlate de Iulio și Iurin.",
+                body: [
+                    "Arhiva Centrală a publicat datele oficiale ale celui mai recent recensământ educațional. În provinciile administrate direct de Expo-Expo, rata de alfabetizare a atins pragul istoric de 95%, iar restul de 5% sunt înscriși în cursurile serale de bază.",
+                    "Situația stârnește uimire printre ambasadorii străini, obișnuiți ca doar preoții și nobilii să stăpânească arta scrisului. Prin comparație, Fundația Rebelă a lui Iulio se află la un dramatic 4%, iar în zona Iurin analfabetismul ajunge la 80%.",
+                    "Trezoreria a anunțat că un cetățean alfabetizat produce, în medie, de două ori mai multă valoare economică și poate deprinde mult mai ușor meseriile tehnice moderne."
+                ],
+                quote: "„Cel mai puternic scut al Imperiumului nu este fierul, ci mintea educată a cetățeanului său.” — Edictul Educației Imperiale",
+                comments: [
+                    { user: "Invatator_Lykon", text: "Chiar și bătrânii vin acum la școală să învețe să-și semneze contractele singuri." }
+                ]
+            },
+            {
+                id: 15,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul V al Eliberării • Ziua a 30-a a Lunii Secerișului",
+                author: "Cronicarul Vesel",
+                headline: "Rechizitoriu în Temnița de Corecție: Iulio a picat din nou testul de adunare la „7 + 4”",
+                excerpt: "Fostul lider rebel nu a reușit să convingă profesorul de aritmetică nici după ce i-a promis că îi dă jumătate din rația de biscuiți.",
+                body: [
+                    "Capturat după eșecul ridicol de la granița de sud, Iulio cel Tâmpit își petrece zilele în celebra Temniță de Corecție din Expo-Expo, unde pedeapsa sa nu este lanțul, ci școala obligatorie. La examenul lunar de aritmetică de bază, acesta a susținut cu tărie că „șapte plus patru egal unșpe... sau paisprezece dacă e marți”.",
+                    "Gardianul-profesor a confirmat că Iulio a încercat să copieze de la colegul său de bancă, dar a scris din greșeală data pe foaia de calcul. Ca sancțiune regulamentară, banca i-a fost mutată mai aproape de ușa latrinei până la următoarea testare.",
+                    "Surse din interior spun că Vlad II, singurul său fost subaltern alfabetizat, a refuzat să îi mai dea meditații gratuite."
+                ],
+                quote: "„Senatus Maximus... șapte plus patru egal unșpe, jur pe steag!” — Iulio cel Tâmpit, în sala de examinare",
+                comments: [
+                    { user: "Vlad_II_Oficial", text: "Am încercat doi ani să-l învăț tabla înmulțirii. Mi-am irosit tinerețea." }
+                ]
+            },
+            {
+                id: 16,
+                featured: true,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul V al Eliberării • Ziua a 14-a a Lunii de Aur",
+                author: "Marcus Aurelius Scriba",
+                headline: "Uniunea Romano-Dacică a fost ratificată: Prințesa Andrada și Stefanos, nuntă imperială la Expo-Expo",
+                excerpt: "Alianța de sânge *Brez-on* unește oficial legiunile Imperiumului cu cetățile montane și Garda Dacică din Munții Carpați.",
+                body: [
+                    "Steagurile Vulturului Imperial și ale Lupului Dacic flutură împreună deasupra Forumului din Expo-Expo. Prin ratificarea tratatului de Uniune Dinastică și căsătoria dintre Imperator Caesar Stefanos și Prințesa Andrada a Daciei Libere, cele două mari puteri ale continentului formează de astăzi un front de neclintit.",
+                    "Acordul păstrează autonomia internă a cetăților dacice (Dava) și limba *Dacova* în administrația montană, dar unifică comanda militară externă, comerțul cu minereuri și apărarea trecătorilor împotriva invaziilor din stepă.",
+                    "La banchetul oficial de sub cupola de sticlă au participat soli din Kemet, Nord și zonele neutre, marcând cea mai grandioasă sărbătoare din istoria Imperiumului."
+                ],
+                quote: "„Brez-on, Stefanos. Drak-ul nostr-on! De astăzi, munții și câmpiile luptă cu o singură inimă.” — Prințesa Andrada",
+                comments: [
+                    { user: "Razboinic_Dava", text: "Muntele nu se pleacă în fața nimănui, dar alături de un aliat cinstit devine de neînvins!" }
+                ]
+            },
+            {
+                id: 17,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul V al Eliberării • Ziua a 28-a a Lunii de Aur",
+                author: "Lucius Severus",
+                headline: "Garda Montană Dacică se alătură oficial armatei imperiale; primul exercițiu comun în Carpați",
+                excerpt: "Șarjele rapide ale războinicilor daci combinate cu zidul defensiv Testudo au creat o forță de luptă fără precedent.",
+                body: [
+                    "Sub strigătul de atac *„Kran-a, Vara-z!”*, primele trei unități ale Gărzii Montane Dacice au executat manevre tactice comune împreună cu Legiunea I Imperială în trecătorile stâncoase din nord-est.",
+                    "Ofițerii imperiali s-au declarat impresionați de rezistența fizică a dacilor pe teren accidentat și de precizia cu care execută ambuscadele nocturne. Combinația dintre disciplina statică a legionarilor și agresivitatea mobilă a Gărzii Montane acoperă cel mai mare punct slab al armatei vechi.",
+                    "Unitățile dacice vor primi în curând armuri întărite și arbalete cu repetiție produse în atelierele din Expo-Expo."
+                ],
+                quote: "„Unde nu poate urca un car blindat, ajunge Garda Montană în zece minute.” — Raportul Marelui Stat Major",
+                comments: [
+                    { user: "Arcas_Legiune", text: "Mai bine să fii cu ei în aceeași tabără decât în fața lor în pădure noaptea." }
+                ]
+            },
+            {
+                id: 18,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul VI al Eliberării • Ziua a 4-a a Lunii de Fier",
+                author: "Elena Cartografa",
+                headline: "Primul motor cu abur montat pe un car blindat: „Viteza nu va mai depinde de cai”",
+                excerpt: "Prototipul greoi, dar de neoprit, a parcurs doi kilometri pe Via Imperialis fără niciun animal de tracțiune.",
+                body: [
+                    "Într-un nor spectaculos de abur și scântei, cea mai nebunească invenție a Maestrului Lykon a părăsit ieri hangarul subteran din Expo-Expo. Un cazan de bronz și oțel, alimentat cu cărbune și apă, antrenează prin pistoane și roți dințate un șasiu blindat acoperit cu plăci groase de fier.",
+                    "Vehiculul, supranumit de soldați „Țestoasa de Foc”, se deplasează încă lent și face un zgomot asurzitor, dar nu obosește, nu se sperie de săgeți și poate transporta până la două baliste grele sau provizii pentru o întreagă cohortă.",
+                    "Strategii văd în această mașinărie cheia spargerii liniei nomazilor lui Vaelen în campaniile din stepă."
+                ],
+                quote: "„Azi merge ca un melc de fier. Peste un an va rupe rândurile inamice.” — Maestrul Lykon",
+                comments: [
+                    { user: "Cavaler_Vechi", text: "Să vedem cum trece prin noroiul din mlaștina lui Iulio!" }
+                ]
+            },
+            {
+                id: 19,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul VI al Eliberării • Ziua a 19-a a Lunii de Bronz",
+                author: "Octavian Trezorierul",
+                headline: "Pactul Forjei cu Pământurile Înghețate aduce Oțel Meteoritic și Ulei de Leviatan în șantierele navale",
+                excerpt: "Expediția comună nordică a securizat două dintre cele mai rare resurse ale lumii cunoscute.",
+                body: [
+                    "Primele transporturi maritime din Ținutul Nordului au descărcat ieri în docurile imperiale lingouri de oțel meteoritic — un metal neobișnuit de ușor și aproape imposibil de străpuns — alături de butoaie sigilate cu ulei de leviatan, un combustibil dens ideal pentru cazanele lui Lykon.",
+                    "Acordul comercial, negociat de delegațiile lui Jan Grunwald și Prințesa Andrada, consolidează independența energetică și tehnologică a Imperiumului pentru următorul deceniu.",
+                    "Fierarii din Expo-Expo au anunțat că vor folosi primele loturi de oțel meteoritic pentru armurile Gărzii Pretoriene și pentru lamele mașinăriilor de asediu."
+                ],
+                quote: "„Cine stăpânește fierul și focul, stăpânește și pacea.” — Trezoreria Imperială",
+                comments: [
+                    { user: "Fierar_Sef", text: "Oțelul ăsta cântă când îl lovești cu ciocanul. O să iasă niște săbii de legendă!" }
+                ]
+            },
+            {
+                id: 20,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul VI al Eliberării • Ziua a 27-a a Lunii de Aur",
+                author: "Cronicarul Vesel",
+                headline: "Scandal financiar: aurul trimis de Vaelen pentru rebeliune s-a dus pe chefuri în tavernele de periferie",
+                excerpt: "Emisarii stepelor au venit să inspecteze „marea armată rebelă” și au găsit doar o petrecere cu lăutari și datorii uriașe la cârciumar.",
+                body: [
+                    "Documente interceptate de rețeaua lui Kaelen din Umbre scot la iveală cea mai amuzantă trădare financiară a anului. Marele Rege Vaelen îi trimisese lui Iulio cel Tâmpit o ladă întreagă cu aur pentru a cumpăra armuri, cai și săbii în vederea unei revolte la sud de Expo-Expo.",
+                    "Când trimisul stepelor a ajuns în tabără, nu a găsit niciun cal de luptă și nicio sabie nouă — în schimb, tot aurul fusese cheltuit pe patru zile de chef în taverne, mâncare din belșug și vopsea argintie pentru măgari.",
+                    "Furios, emisarul ar fi strigat *„Kar-un sau ash-ar!”* și a plecat fără să mai privească înapoi, jurând că stepa nu va mai sponsoriza niciodată „un bufon cu coroană de tinichea”."
+                ],
+                quote: "„Armele se ruginesc, dar un chef bun rămâne în istorie!” — Iulio cel Tâmpit",
+                comments: [
+                    { user: "Carciumarul_Sud", text: "Să-i dea Dumnezeu sănătate lui Vaelen! A fost cea mai bună lună pentru afacerea mea." }
+                ]
+            },
+			{
+                id: 21,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul VI al Eliberării • Ziua a 30-a a Lunii de Fier",
+                author: "Marcus Aurelius Scriba",
+                headline: "Pactul Stejarului Sacru: Jan Grunwald devine Mare Duce al Nordului și aliat al Imperiumului",
+                excerpt: "În urma marii adunări Thing din Pădurea de Fier, clanurile nordice au ratificat tratatul de alianță veșnică cu Expo-Expo.",
+                body: [
+                    "Sub ramurile seculare ale Stejarului Sacru, într-un decor dominat de scuturi pictate și făclii, Jan Grunwald a fost proclamat oficial Mare Duce al Confederației Nordice. Ceremonia a consfințit semnarea Pactului Stejarului Sacru între nordici și trimișii Imperatorului Stefanos.",
+                    "Tratatul prevede apărare reciprocă împotriva oricărei incursiuni din stepă sau de pe mare, liberă circulație pentru negustorii de lemn, fier și blănuri, și schimburi tehnice între fierarii nordici și inginerii Maestrului Lykon.",
+                    "Prin acest acord, granița de nord a Imperiumului devine cea mai sigură frontieră a continentului."
+                ],
+                quote: "„Heil dem Herzog! De astăzi, securea Nordului și spada Imperiumului lovesc în aceeași direcție.” — Jan Grunwald",
+                comments: [
+                    { user: "Krieger_Nord", text: "Oamenii din Expo-Expo ne respectă obiceiurile și plătesc cinstit pentru fier. E o alianță bună." }
+                ]
+            },
+            {
+                id: 22,
+                featured: true,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul VII al Eliberării • Ziua a 15-a a Lunii de Aur",
+                author: "Lucius Severus, Reporter de Front",
+                headline: "BREAKING: Pacea Fluviului a fost semnată; Vaelen pierde accesul la coaste",
+                excerpt: "După o campanie navală și terestră zdrobitoare, Marele Rege al Stepelor a fost nevoit să accepte retragerea la est de marele fluviu.",
+                body: [
+                    "Corăbiile de război ale Imperiumului și arbaletele cu repetiție au pus capăt hegemoniei de un deceniu a Marelui Rege Vaelen asupra coastelor estice. În cortul de comandă de pe malul fluviului, reprezentanții stepelor au parafat astăzi Pacea Fluviului.",
+                    "Conform clauzelor tratatului, Vaelen pierde accesul la toate porturile maritime și la rutele de comerț cu sare și fier, fiind nevoit să se retragă în interiorul stepei aride. De asemenea, i se interzice oficial să mai finanțeze facțiuni rebele din zona Lumii Mici.",
+                    "La aflarea veștii, clopotele și trâmbițele au răsunat în Expo-Expo până târziu în noapte."
+                ],
+                quote: "„Stepa rămâne a cailor lui, dar marea, fluviul și viitorul aparțin celor care construiesc.” — Imperator Caesar Stefanos",
+                comments: [
+                    { user: "Legionaru_VII", text: "Am luptat patru luni pe fluviu și a meritat fiecare zi. Vaelen s-a întors cu coada între picioare!" }
+                ]
+            },
+            {
+                id: 23,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul VII al Eliberării • Ziua a 22-a a Lunii Secerișului",
+                author: "Elena Cartografa",
+                headline: "Focul lichid alchimic din Kemet, testat cu succes pe flota imperială",
+                excerpt: "Substanța secretă arde neîntrerupt chiar și la contactul cu apa, transformând galerele în arme maritime de temut.",
+                body: [
+                    "În golful sudic, la o distanță sigură de portul comercial, savanții din Kemet și inginerii Maestrului Lykon au demonstrat pentru prima dată puterea Focului Lichid Alchimic. Proiectat prin sifoane de bronz de la prova unei nave de război, jetul a aprins instantaneu trei epave de lemn ancorate la cincizeci de pași.",
+                    "Nici valurile, nici gălețile de apă turnate în timpul simulării nu au putut stinge flăcările verzui-aurii — doar nisipul gros și oțetul au reușit să le înăbușe.",
+                    "Formula exactă rămâne unul dintre cele mai bine păzite secrete de stat ale alianței dintre Expo-Expo și Regina Nefertari."
+                ],
+                quote: "„Cine se apropie cu intenții rele de țărmul nostru va descoperi că și apa poate lua foc.” — Amiralul Helena Cassia",
+                comments: [
+                    { user: "Marinar_Flota", text: "Sper doar să nu strănute trăgătorul când aprinde fitilul pe punte..." }
+                ]
+            },
+            {
+                id: 24,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul VII al Eliberării • Ziua a 8-a a Lunii de Piatră",
+                author: "Octavian Trezorierul",
+                headline: "Drakkarele Mecanizate ale nordicilor deschid o nouă rută comercială prin fiordurile înghețate",
+                excerpt: "Dotate cu zbaturi cu abur și prora întărită cu oțel meteoritic, navele nordice pot naviga și în lunile de iarnă.",
+                body: [
+                    "Ceea ce acum cinci ani părea imposibil a devenit realitate comercială. Confederația Nordică, în colaborare cu atelierele din Expo-Expo, a lansat primul convoi de Drakkare Mecanizate capabile să spargă gheața subțire și să mențină viteza constantă chiar și fără vânt favorabil.",
+                    "Noua rută leagă direct Pădurea de Fier de porturile din Pământurile Aride, scurtând cu trei săptămâni transportul de cherestea, ulei de leviatan și fier.",
+                    "Asigurătorii maritimi din Expo-Expo au anunțat deja reducerea primelor pentru navele echipate cu noua tehnologie."
+                ],
+                quote: "„Iarna nu mai închide marea. Din contră, ne oferă drumul liber.” — Căpitanul Bjorn din Nord",
+                comments: [
+                    { user: "Negustor_Port", text: "Dacă vin și iarna, nu o să mai rămânem niciodată fără lemn de construcție în șantiere." }
+                ]
+            },
+            {
+                id: 25,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul VII al Eliberării • Ziua a 17-a a Lunii de Bronz",
+                author: "Cronicarul Vesel",
+                headline: "Cine este Vlad II, singurul om alfabetizat din tabăra lui Iulio: „Am încercat să le explic fracțiile, dar m-au bătut cu măgarii”",
+                excerpt: "Interviu emoționant și comic cu fostul contabil al rebelilor, care a fugit în Expo-Expo doar ca să mai audă o propoziție corectă gramatical.",
+                body: [
+                    "Așezat liniștit la o masă din biblioteca publică din Expo-Expo, Vlad II își bea ceaiul cu o expresie de ușurare absolută. Timp de doi ani, a fost singurul om din tabăra lui Iulio cel Tâmpit capabil să citească o scrisoare, să scrie un ordin sau să facă o adunare fără să își scoată sandalele.",
+                    "El povestește că viața sa devenise un coșmar atunci când a încercat să împartă corect rația de biscuiți folosind fracții simple: *„Le-am zis că jumătate plus jumătate face un întreg, iar ei au crezut că e vrajă neagră și m-au alergat cu măgarii vopsiți argintiu!”*",
+                    "Consiliul Central i-a oferit acum un post respectabil de arhivar adjunct la Trezorerie."
+                ],
+                quote: "„Singurul lucru mai greu decât să înveți matematica e să i-o explici lui Iulio.” — Vlad II",
+                comments: [
+                    { user: "Arhivar_Sef", text: "Bine ai venit în civilizație, Vlad II! Aici nu te aleargă nimeni cu măgarii." }
+                ]
+            },
+            {
+                id: 26,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul VIII al Eliberării • Ziua a 3-a a Lunii de Fier",
+                author: "Marcus Aurelius Scriba",
+                headline: "Kaelen din Umbre introduce un nou cifru pentru depeșele diplomatice: „Inamicul nu mai poate citi nimic”",
+                excerpt: "Noul sistem de codificare alfanumerică face imposibilă interceptarea ordinelor militare și a tratatelor secrete.",
+                body: [
+                    "După câteva incidente în care curierii au fost ambuscați în zona Middle, Maestrul Spionajului Kaelen din Umbre a prezentat Consiliului Central un cifru complet nou, bazat pe un disc rotativ de bronz și chei zilnice schimbate la răsărit.",
+                    "Fără discul pereche al destinatarului, orice depeșă imperială arată ca o înșiruire haotică de litere fără sens. Testele făcute cu cei mai buni savanți din Expo-Expo au confirmat că mesajul nu poate fi spart fără cheie în timp util.",
+                    "Toți ambasadorii și generalii din teren au primit deja instrucțiuni stricte să distrugă imediat tăblițele cu vechile coduri."
+                ],
+                quote: "„Cel mai bun zid al unui imperiu este un secret pe care dușmanul nu îl poate descifra.” — Kaelen din Umbre",
+                comments: [
+                    { user: "Curier_Imperial", text: "Acum dacă mă prind bandiții, o să se uite la scrisoare exact ca Iulio la tabla înmulțirii." }
+                ]
+            },
+            {
+                id: 27,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul VIII al Eliberării • Ziua a 11-a a Lunii de Aur",
+                author: "Lucius Severus",
+                headline: "Profil de general: cine este Andrei, tânărul șef de bază cu 10 victorii din 12 bătălii",
+                excerpt: "La o vârstă la care alții abia învață regulile jocului de strategie, Andrei a devenit unul dintre cei mai de încredere comandanți ai Imperiumului.",
+                body: [
+                    "Arhivele militare ale Imperiumului îl creditează pe tânărul Andrei cu un bilanț impresionant: 10 victorii clare și doar 2 înfrângeri tactice, atingând o rată de succes de aproximativ 83%.",
+                    "Cunoscut pentru calmul său neobișnuit în momente de criză și pentru disciplina impecabilă a bazei sale, Andrei a devenit rapid un model pentru cadeții Școlii de Strategie din Expo-Expo.",
+                    "Mulți comentatori din Senat și din Agora îl consideră deja unul dintre cei mai serioși candidați pentru succesiunea conducerii Imperiumului pe termen lung."
+                ],
+                quote: "„Nu contează cât de mare e armata din față, ci cât de bine ai gândit terenul înainte să înceapă lupta.” — Andrei",
+                comments: [
+                    { user: "Cadet_12", text: "Ne-a predat lecția despre apărarea flancului într-o oră și am câștigat toate simulările de atunci!" }
+                ]
+            },
+            {
+                id: 28,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul VIII al Eliberării • Ziua a 20-a a Lunii Secerișului",
+                author: "Elena Cartografa",
+                headline: "Petricus, mercenarul reabilitat, publică primul tratat de astronomie și filozofia puterii",
+                excerpt: "Fostul prizonier transformat în asistent strategic al Imperiumului a lansat o lucrare de referință pentru academiile continentului.",
+                body: [
+                    "După ani de studiu în biblioteca din Expo-Expo, Petricus a finalizat lucrarea *Despre Stele, Mașini și Puterile Lumii*, un volum vast care combină matematica aplicată, astronomia, fizica și reflecții adânci despre natura conducerii.",
+                    "Cartea sa explică cu luciditate atât ascensiunea tehnocrată a lui Stefanos, cât și prăbușirea inevitabilă a tiraniilor bazate pe frică, precum cea a lui Radu.",
+                    "Deși apropiații glumesc pe seama slăbiciunii sale pentru vinul vechi la bătrânețe, întreaga comunitate științifică recunoaște că Petricus este una dintre cele mai sclipitoare minți ale epocii."
+                ],
+                quote: "„Stelele nu mint niciodată; doar oamenii inventează scuze când nu știu să le calculeze drumul.” — Petricus",
+                comments: [
+                    { user: "Student_Academie", text: "Am stat toată noaptea să citesc capitolul despre filozofia puterii. Genial om!" }
+                ]
+            },
+            {
+                id: 29,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul VIII al Eliberării • Ziua a 29-a a Lunii de Aur",
+                author: "Octavian Trezorierul",
+                headline: "Tratatul Sema-Tawy: grânarele Regatului Kemet garantează rezervele de hrană pentru zece ani",
+                excerpt: "Alianța cu Regina Nefertari asigură stabilitatea alimentară a Imperiumului chiar și în anii de secetă severă.",
+                body: [
+                    "Cele două mari state — Imperium Central și Regatul Kemet — au semnat astăzi Tratatul *Sema-Tawy* (Unirea Celor Două Țări). Prin acest acord strategic, flota fluvială și maritimă va transporta anual surplusul imens de grâu din Valea Fluviului direct în silozurile de rezervă din Expo-Expo.",
+                    "În schimb, Imperiumul oferă inginerie hidraulică, unelte avansate de fier și sprijin militar permanent împotriva oricărei amenințări din stepă sau deșert.",
+                    "Economiștii susțin că acest tratat elimină complet riscul foametei și permite orașelor să se dezvolte fără teamă în următorul deceniu."
+                ],
+                quote: "„Em hotep! Când grânarele sunt pline, înțelepciunea poate domni peste ambele maluri.” — Regina Nefertari",
+                comments: [
+                    { user: "Brutarul_Expo", text: "Cea mai bună veste a anului! Pâine ieftină și făină bună pentru toată lumea." }
+                ]
+            },
+            {
+                id: 30,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul VIII al Eliberării • Ziua a 5-a a Lunii de Piatră",
+                author: "Cronicarul Vesel",
+                headline: "Gardianul din Temnița de Corecție amenință: „Dacă mai scrie greșit cuvântul Senatus, îi mutăm banca lângă latrină”",
+                excerpt: "Lecțiile de limba latină clasică s-au dovedit a fi cel mai greu adversar pe care l-a întâlnit vreodată Iulio cel Tâmpit.",
+                body: [
+                    "Potrivit raportului săptămânal de disciplină al Temniței de Corecție, Iulio a reușit performanța de a scrie greșit cuvântul *Senatus* de cinci ori în aceeași frază, folosind variante precum *„Senatuz”*, *„Sena-tuc”* și *„Senat-biscuitus”*.",
+                    "Gardianul-șef a anunțat că răbdarea corpului didactic a ajuns la limită. Dacă elevul nu trece dictarea de vineri fără greșeli majore, banca sa va fi mutată din nou în colțul cel mai nefericit al curții interioare și va fi nevoit să copieze de o sută de ori deviza *Lex, Ferrum, Pax*.",
+                    "Între timp, publicul din Agora face pariuri pe numărul de greșeli pe care le va face Iulio la următorul test."
+                ],
+                quote: "„Nu mai suport! Mi-a scris că Stefanos e 'Imperator de Pâine'!” — Gardianul-șef al Temniței",
+                comments: [
+                    { user: "Cetatean_Expo", text: "Pariez 5 monede de bronz că o să scrie 'Senatus' cu Z și data viitoare." }
+                ]
+            },
+			{
+                id: 31,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul IX al Eliberării • Ziua a 1-a a Lunii de Aur",
+                author: "Marcus Aurelius Scriba",
+                headline: "S-a introdus limba latină ca limbă oficială a administrației; școlile oferă cursuri gratuite pentru noii aliați",
+                excerpt: "Toate decretele, tratatele și hărțile oficiale ale Imperiumului vor fi redactate în latină clasică, păstrând totodată limbile locale în uzul zilnic.",
+                body: [
+                    "Consiliul Central a adoptat astăzi Legea Limbii Oficiale, desemnând latina clasică drept limbă unică a actelor administrative, a arhivelor științifice și a comenzilor militare comune. Decizia are rolul de a elimina confuziile dintre detașamentele din Expo-Expo, Dacia Liberă, Nord și Kemet.",
+                    "Pentru a asigura o tranziție blândă, școlile publice din toate provinciile și din garnizoanele aliate vor oferi cursuri gratuite de limba latină în fiecare după-amiază, iar *Dacova*, *Germana Veche* și *Egipteana Antică* rămân protejate oficial în treburile interne.",
+                    "Diplomații au salutat măsura ca pe un pas decisiv spre o adevărată cultură imperială comună."
+                ],
+                quote: "„O limbă comună ne face să ne înțelegem mai repede în pace și să câștigăm mai ușor în război.” — Edictul Limbilor Oficiale",
+                comments: [
+                    { user: "Dac_Din_Carpati", text: "Învățăm latina dimineața, iar seara tot în Dacova cântăm pe munte. Foarte corect!" }
+                ]
+            },
+            {
+                id: 32,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul IX al Eliberării • Ziua a 9-a a Lunii de Fier",
+                author: "Lucius Severus",
+                headline: "Mercenarii lui Răzvan au părăsit tabăra rebelă și s-au alăturat forțelor pragmatice",
+                excerpt: "Sătul de ordinele absurde ale lui Iulio, Răzvan și cei 35 de luptători experimentați ai săi au trecut oficial de partea ordinii și eficienței.",
+                body: [
+                    "Într-o mișcare care a pecetluit soarta taberei rebele, Răzvan — cel mai capabil comandant de mercenari din zona sudică — a rupt orice legătură cu Iulio cel Tâmpit. Cu o rată de succes de aproximativ 85% în cele peste 35 de confruntări anterioare, detașamentul lui Răzvan era singura forță militară serioasă din spatele rebeliunii.",
+                    "După ce a negociat cu trimișii din Expo-Expo, Răzvan a acceptat integrarea unității sale într-un rol pragmatic și meritocratic, axat pe mobilitate, logistică rapidă și paza rutelor comerciale.",
+                    "Rămas fără mercenari, Iulio ar fi încercat să recruteze câinii din satul vecin, fără succes."
+                ],
+                quote: "„Poți lupta pentru bani sau pentru onoare, dar nu poți lupta sub comanda unui om care încurcă nordul cu sudul.” — Răzvan",
+                comments: [
+                    { user: "Legionaru_22", text: "Un lider practic și un luptător bun. Bine că a scăpat de circul lui Iulio!" }
+                ]
+            },
+            {
+                id: 33,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul IX al Eliberării • Ziua a 18-a a Lunii de Bronz",
+                author: "Elena Cartografa",
+                headline: "Cartografii imperiali au terminat prima hartă completă a celor patru continente",
+                excerpt: "După opt ani de expediții terestre și maritime, atlasul oficial al lumii cunoscute este expus sub cupola din Expo-Expo.",
+                body: [
+                    "Gravată pe o placă uriașă de bronz și marmură în sala principală a Arhivei, prima hartă completă a celor patru continente — Lumea Mică, Marele Continent, Pământurile Aride și Pământurile Înghețate — a fost dezvelită astăzi în prezența lui Stefanos și a Amiralului Helena Cassia.",
+                    "Documentul include pentru prima dată cotele exacte ale trecătorilor din Munții Carpați, rutele maritime deschise de Drakkarele Mecanizate, oazele principale din Kemet și zonele aride controlate de Vaelen.",
+                    "Copii pe pergament rezistent au fost deja trimise la fiecare școală și bază militară din Imperium."
+                ],
+                quote: "„Cine vede întreaga lume pe o singură masă nu mai poate fi luat prin surprindere.” — Elena Cartografa",
+                comments: [
+                    { user: "Caravanier_Radu", text: "Abia aștept să-mi cumpăr o copie. Gata cu drumurile greșite prin mlaștini!" }
+                ]
+            },
+            {
+                id: 34,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul IX al Eliberării • Ziua a 27-a a Lunii Secerișului",
+                author: "Octavian Trezorierul",
+                headline: "Analiză economică: de ce cotațiile la fier și lemn au crescut după deschiderea noilor drumuri pavate",
+                excerpt: "Cererea uriașă pentru construcții civile, poduri și nave noi a stimulat minele din Dacia Liberă și exploatările din Nord.",
+                body: [
+                    "Deși prețul grânelor și al mirodeniilor a scăzut constant în ultimii ani, bursa informală din portul Expo-Expo a înregistrat o creștere de 14% la fier și cherestea de calitate. Economiștii explică fenomenul nu printr-o criză, ci printr-un boom de construcții fără precedent.",
+                    "Proiectele de infrastructură ale Maestrului Lykon, noile șantiere navale și reconstrucția cetăților din zona Middle absorb fiecare tonă de metal și lemn adusă pe *Via Imperialis*.",
+                    "Trezoreria a dat asigurări că livrările suplimentare din Munții Carpați și Pădurea de Fier vor echilibra piața până la sfârșitul trimestrului."
+                ],
+                quote: "„Când fierul e scump pentru că se construiesc poduri și nave, nu pentru că se fac doar săbii, e semn bun.” — Octavian Trezorierul",
+                comments: [
+                    { user: "Fierar_Sef", text: "N-am mai avut atâtea comenzi de când eram ucenic!" }
+                ]
+            },
+            {
+                id: 35,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul IX al Eliberării • Ziua a 4-a a Lunii de Piatră",
+                author: "Cronicarul Vesel",
+                headline: "Măgarii vopsiți argintiu de Iulio au fost confiscați și donați fermierilor din zona Fortului lui Ștefan",
+                excerpt: "După ce au fost spălați bine cu săpun și apă caldă, celebrul „escadron blindat” al rebelilor își începe o viață nouă și utilă la arat.",
+                body: [
+                    "Autoritățile locale din Fortul lui Ștefan au finalizat ieri operațiunea de confiscare și curățare a celor doisprezece măgari pe care Iulio cel Tâmpit îi vopsise cu var și praf de mică pentru a-i face să pară „tancuri cu abur”.",
+                    "După trei ore de frecat în ciubăr cu peria, animalele și-au recăpătat culoarea naturală cenușie și au fost repartizate gratuit fermierilor din vale pentru transportul sacilor cu grâu.",
+                    "Veterinarii imperiali au confirmat că măgarii sunt sănătoși, dar par profund ușurați că nu mai trebuie să poarte coifuri de carton legate cu sfoară."
+                ],
+                quote: "„Sunt cei mai cuminți măgari pe care i-am avut. Doar se sperie puțin când aud cuvântul 'biscuite'.” — Fermierul Marin",
+                comments: [
+                    { user: "Cetatean_Expo", text: "Măcar o parte din 'armata' lui Iulio face în sfârșit ceva folositor!" }
+                ]
+            },
+            {
+                id: 36,
+                featured: true,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul X al Eliberării • Ziua a 12-a a Lunii de Aur",
+                author: "Marcus Aurelius Scriba",
+                headline: "Diplomație cu Kemet: Regina Nefertari vizitează oficial Senatul din Expo-Expo",
+                excerpt: "Prima vizită de stat a suveranei din Valea Fluviului marchează consolidarea axei comerciale și științifice dintre nord și sud.",
+                body: [
+                    "Într-o procesiune somptuoasă pe *Via Imperialis*, escortată de Garda Pretoriană și de propriii lăncieri kemetieni, Regina Nefertari a sosit astăzi în Expo-Expo pentru o vizită oficială de trei zile. Suverana a fost întâmpinată sub cupola de sticlă de Imperator Caesar Stefanos și Prințesa Andrada.",
+                    "Agenda discuțiilor include extinderea bursei de studiu pentru astronomii și medicii din ambele state, standardizarea monedelor comerciale și construirea unui nou far de piatră la intrarea în portul sudic.",
+                    "Cetățenii s-au aliniat cu miile pe marginea drumului pentru a saluta delegația aliată."
+                ],
+                quote: "„Între nisipurile eterne și cupola de sticlă există o singură cale: prietenia care aduce lumină.” — Regina Nefertari",
+                comments: [
+                    { user: "Student_Academie", text: "Savanții din Kemet au adus suluri de astronomie care valorează greutatea lor în aur!" }
+                ]
+            },
+            {
+                id: 37,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul X al Eliberării • Ziua a 21-a a Lunii de Fier",
+                author: "Lucius Severus",
+                headline: "Coaliția lui Ian își consolidează apărarea la lac; influența sa în zona Middle rămâne decisivă",
+                excerpt: "Cu 40–50 de luptători bine organizați și o rată de succes de ~83%, liderul misterios păstrează echilibrul strategic al regiunii.",
+                body: [
+                    "Rapoartele trimișilor imperiali confirmă că Ian a finalizat întărirea fortificațiilor de lemn și piatră din jurul lacului său din zona *Middle*. Folosind o strategie bazată pe infiltrare, război informațional și defensivă disciplinată, Ian a reușit să respingă orice încercare de destabilizare venită dinspre clanurile dezorganizate.",
+                    "Deși stilul său autoritar-moderat rămâne învăluit în mister, colaborarea sa pragmatică cu Expo-Expo și lipsa oricărei alianțe cu anarhiștii îl transformă într-un pilon esențial de stabilitate între vechile și noile provincii.",
+                    "Consiliul Central a confirmat că rutele comerciale care traversează teritoriul lui Ian sunt complet sigure."
+                ],
+                quote: "„Unde tace arma și vorbește informația, acolo se câștigă cele mai grele bătălii.” — Raport de Frontieră",
+                comments: [
+                    { user: "Iscoada_Din_Nord", text: "Nimeni nu intră în zona Middle fără să știe Ian înainte să ajungă la pod." }
+                ]
+            },
+            {
+                id: 38,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul X al Eliberării • Ziua a 6-a a Lunii de Bronz",
+                author: "Elena Cartografa",
+                headline: "Cum funcționează macaralele automate care ridică zidurile noi ale capitalei",
+                excerpt: "Sistemele cu scripeți multipli și roți de antrenare reduc de cinci ori efortul zidarilor și dublează viteza de construcție.",
+                body: [
+                    "Trecătorii care se opresc lângă șantierul noii centuri de apărare a Expo-Expo pot vedea în acțiune una dintre cele mai practice invenții ale atelierelor imperiale: macaralele automate cu contragreutate și angrenaje din bronz.",
+                    "Folosind o serie inteligentă de scripeți, doi muncitori pot ridica un bloc de piatră de o tonă la înălțimea de cincisprezece metri în mai puțin de trei minute, eliminând rampele uriașe de pământ folosite odinioară.",
+                    "Maestrul Lykon a confirmat că planurile tehnice vor fi trimise gratuit și în orașele aliate din Dacia Liberă și Kemet."
+                ],
+                quote: "„De ce să tragem cu spatele când putem lăsa matematica și roata să muncească pentru noi?” — Zidarul Tiberiu",
+                comments: [
+                    { user: "Inginer_Atelier", text: "Fiecare scripete e uns cu ulei de leviatan. Merge ca un ceas!" }
+                ]
+            },
+            {
+                id: 39,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul X al Eliberării • Ziua a 19-a a Lunii Secerișului",
+                author: "Octavian Trezorierul",
+                headline: "Inflație în stepă: după pierderea coastelor, Imperiul lui Vaelen nu mai poate cumpăra arme de calitate",
+                excerpt: "Blocada comercială impusă prin Pacea Fluviului a dus la scumpirea triplă a fierului și sării în teritoriile nomade.",
+                body: [
+                    "Analiza economică trimestrială publicată de Trezoreria Imperială arată efectele devastatoare ale pierderii accesului la porturi asupra Imperiului Stepelor. Lipsit de taxele vamale și de schimburile maritime directe, Marele Rege Vaelen este nevoit să plătească de trei ori mai mult intermediarilor pentru fiecare lot de vârfuri de săgeți sau armuri de oțel.",
+                    "Mai multe clanuri nomade de la marginea stepei au început deja să se plângă de lipsa sării și a uneltelor, reducând capacitatea militară a hoardelor fără a fi nevoie de o singură bătălie nouă.",
+                    "Specialiștii susțin că pacea obținută prin economie se dovedește adesea mai trainică decât cea impusă doar cu sabia."
+                ],
+                quote: "„Cavaleria mănâncă iarbă, dar fierul și sarea nu cresc pe câmp.” — Analistul Economic al Senatului",
+                comments: [
+                    { user: "Negustor_Port", text: "Așa se întâmplă când îți faci toți vecinii dușmani." }
+                ]
+            },
+            {
+                id: 40,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul X al Eliberării • Ziua a 29-a a Lunii Secerișului",
+                author: "Cronicarul Vesel",
+                headline: "Dicționar de supraviețuire: ce înseamnă expresiile stâlcite ale lui Iulio („Imperium Biscuitus”, „pax-pauză”)",
+                excerpt: "Lingviștii din Expo-Expo au compilat cu umor un mic ghid pentru cetățenii care nu înțeleg jargonul rebel din sud.",
+                body: [
+                    "Pentru că în arhivele Temniței de Corecție s-au adunat sute de note hazlii scrise de Iulio cel Tâmpit, o echipă de studenți la litere a publicat *Mic Dicționar al Limbii Pocite*, care a devenit instant cel mai vândut pamflet din Agora.",
+                    "Printre cele mai celebre expresii traduse se numără: *„Imperium Biscuitus”* (semnal de atac la bucătărie), *„pax-pauză”* (armistițiu de zece minute ca să se încalțe), *„Legio de Lemn”* (două garduri luate din sat) și *„tanc cu abur”* (un măgar vopsit cu var).",
+                    "Veniturile din vânzarea pamfletului vor fi donate pentru cumpărarea de manuale noi la școala elementară."
+                ],
+                quote: "„Nici un lingvist din istorie nu a studiat un dialect atât de greu de luat în serios.” — Profesorul de Latină",
+                comments: [
+                    { user: "Cetatean_Expo", text: "Am luat trei exemplare. Folosesc 'pax-pauză' acasă când ne certăm pe spălatul vaselor!" }
+                ]
+            },
+            {
+                id: 41,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul XI al Eliberării • Ziua a 3-a a Lunii de Aur",
+                author: "Marcus Aurelius Scriba",
+                headline: "Editorial: De ce doctrina Integratio sine destructione funcționează mai bine decât tirania lui Radu",
+                excerpt: "Un bilanț la unsprezece ani de la eliberare arată cum construcția și educația au învins frica și tributul.",
+                body: [
+                    "Privind în urmă la ultimul deceniu, contrastul dintre cele două modele de conducere care au definit Lumea Mică este izbitor. Tirania lui Radu se baza pe coaliții fragile, frică și exploatarea dură a resurselor — un sistem care s-a prăbușit de îndată ce a întâlnit un adversar disciplinat.",
+                    "În schimb, doctrina *Integratio sine destructione* promovată de Imperator Caesar Stefanos a transformat foștii adversari în cetățeni loiali, a reparat drumurile în loc să ardă orașele și a ridicat rata de alfabetizare la 95%.",
+                    "Astăzi, Expo-Expo nu mai este doar o fortăreață puternică, ci centrul cultural, economic și științific al întregului continent."
+                ],
+                quote: "„Poți cuceri un oraș într-o zi cu focul, dar îl păstrezi o sută de ani doar cu dreptatea și școala.” — Editorialul Caesar News",
+                comments: [
+                    { user: "Veteranul_Fortului", text: "Cuvinte mari, dar perfecte. Trăiască Imperium!" }
+                ]
+            },
+            {
+                id: 42,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul XI al Eliberării • Ziua a 14-a a Lunii de Fier",
+                author: "Lucius Severus",
+                headline: "Raport de spionaj: Ianis a obținut 15 victorii consecutive folosind informații interceptate la timp",
+                excerpt: "Eficiența militară și informațională a tânărului strateg îl plasează în elita absolută a ofițerilor imperiali.",
+                body: [
+                    "Noile documente desecretizate ale Consiliului Central confirmă succesul remarcabil al lui Ianis, care a încheiat campania sa cu aproximativ 15 victorii și o rată de succes situată între 80 și 85%.",
+                    "Secretul său constă în îmbinarea tacticii rapide pe câmpul de luptă cu o rețea impecabilă de observatori și curieri. De fiecare dată, forțele lui Ianis știau exact direcția și efectivele inamicului cu cel puțin o zi înainte de contact.",
+                    "Experții militari recomandă ca metodele sale de analiză a terenului să devină materie obligatorie pentru viitorii ofițeri."
+                ],
+                quote: "„Cine vede primul mișcarea adversarului a câștigat deja jumătate din bătălie.” — Ianis",
+                comments: [
+                    { user: "Cadet_12", text: "Îl vrem invitat să ne țină o lecție deschisă la Academie!" }
+                ]
+            },
+            {
+                id: 43,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul XI al Eliberării • Ziua a 22-a a Lunii de Bronz",
+                author: "Elena Cartografa",
+                headline: "Savanții din Expo-Expo studiază inscripțiile antice din Ruinele Celor Patru Titani",
+                excerpt: "Expediția arheologică a descoperit basoreliefuri care confirmă legendele vechi despre nașterea celor patru continente.",
+                body: [
+                    "O echipă mixtă de istorici din Expo-Expo și preoți din Kemet a descoperit la marginea sudică a continentului o serie de stele de bazalt acoperite cu inscripții geometrice mult mai vechi decât orice regat cunoscut.",
+                    "Primele traduceri parțiale fac referire la „Cei Patru Titani ai Elementelor” și la regulile antice de navigație și construcție a apeductelor, stârnind entuziasm uriaș în rândul inginerilor.",
+                    "Maestrul Lykon a cerut personal mulaje exacte ale simbolurilor mecanice gravate pe piatră."
+                ],
+                quote: "„Trecutul ascunde uneori invenții pe care viitorul abia așteaptă să le redescopere.” — Elena Cartografa",
+                comments: [
+                    { user: "Petricus_Savantu", text: "Dacă mai găsiți ceva despre astronomie acolo, să-mi trimiteți copia imediat!" }
+                ]
+            },
+            {
+                id: 44,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul XI al Eliberării • Ziua a 8-a a Lunii Secerișului",
+                author: "Octavian Trezorierul",
+                headline: "Comerțul cu miere și fier din Munții Carpați atinge un nou record sezonier",
+                excerpt: "Caravanele Daciei Libere livrează săptămânal volume uriașe către piețele din Expo-Expo și porturile aliate.",
+                body: [
+                    "Prințesa Andrada și administrația comercială din Expo-Expo au anunțat astăzi un nou record de volum pe ruta montană dintre cetățile *Dava* și capitală. Exporturile de fier prelucrat, lemne de esență tare și miere de munte au crescut cu 28% față de anul trecut.",
+                    "Drumurile sigure și absența bandelor de tâlhari au permis negustorilor să mărească dimensiunea caravanelor și să reducă prețurile de transport.",
+                    "Profiturile suplimentare vor fi reinvestite în consolidarea fortificațiilor de munte și în școli tehnice locale."
+                ],
+                quote: "„Muntele dă fierul, câmpia dă pâinea, iar împreună suntem mai bogați ca niciodată.” — Negustor din Dava",
+                comments: [
+                    { user: "Bucatarul_Imperial", text: "Mierea de Carpați e cea mai bună din câte am gustat. Nu există comparație!" }
+                ]
+            },
+            {
+                id: 45,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul XI al Eliberării • Ziua a 17-a a Lunii de Piatră",
+                author: "Cronicarul Vesel",
+                headline: "Ciubărul cu clăbuc: noua măsură de disciplină zilnică în Temnița de Corecție face furori în rândul satiricilor",
+                excerpt: "Prima lege de igienă aplicată cu strictețe lui Iulio cel Tâmpit a dus la un val de caricaturi vândute în Agora.",
+                body: [
+                    "Consiliul de Igienă al Expo-Expo a decis că nimeni nu poate părăsi Temnița de Corecție fără a trece zilnic prin celebra „procedură a ciubărului cu clăbuc și apă caldă”. Pentru Iulio cel Tâmpit, obișnuit cu latrinele primitive din fosta sa tabără, măsura a reprezentat un șoc cultural major.",
+                    "Martorii spun că fostul lider rebel a strigat *„E atentat! Îmi ia apa cu săpun onoarea imperială!”*, moment în care gardienii i-au dat o perie moale și i-au arătat cum funcționează săpunul făcut din ulei de măsline.",
+                    "Caricaturiștii din piața centrală vând deja desene cu „Împăratul Bulelor”, devenite suvenirul preferat al turiștilor."
+                ],
+                quote: "„Dacă tot nu știe matematică, măcar să miroasă a cetățean respectabil.” — Gardianul-șef al Temniței",
+                comments: [
+                    { user: "Cetatean_Expo", text: "E cea mai amuzantă reformă de la înființarea Imperiumului încoace!" }
+                ]
+            },
+            {
+                id: 46,
+                featured: false,
+                category: "politica",
+                categoryLabel: "Politică & Senat",
+                date: "Anul XII al Eliberării • Ziua a 2-a a Lunii de Aur",
+                author: "Marcus Aurelius Scriba",
+                headline: "Cine conduce tranziția în Middle: Alex și reformele sale de reconstrucție și centralizare",
+                excerpt: "Într-o zonă marcată ani de zile de haos neo-feudal, Alex reușește să impună ordine, administrație și stabilitate.",
+                body: [
+                    "Regiunea *Middle*, mult timp divizată între influența lui Ian și anarhia lăsată în urmă de Iurin Zevzecul, trece printr-o perioadă de reorganizare profundă. În centrul acestui proces se află Alex, un lider pragmatic care combină metode ferme de centralizare cu proiecte ample de reconstrucție publică.",
+                    "Deși criticii notează că metodele sale au încă un caracter autoritar temporar, drumurile sigure, redeschiderea școlilor și repornirea atelierelor arată că tranziția de la epoca medievală haotică spre modernitate a început cu adevărat.",
+                    "Expo-Expo menține canale diplomatice deschise cu Alex pentru coordonarea comerțului regional."
+                ],
+                quote: "„Ordinea este primul pas înainte ca libertatea să poată prinde rădăcini.” — Raportul Diplomatic din Middle",
+                comments: [
+                    { user: "Caravanier_Radu", text: "Se simte deja diferența când trecem prin zonă. Drumurile sunt mai sigure ca niciodată." }
+                ]
+            },
+            {
+                id: 47,
+                featured: false,
+                category: "razboi",
+                categoryLabel: "Război & Legiuni",
+                date: "Anul XII al Eliberării • Ziua a 16-a a Lunii de Fier",
+                author: "Lucius Severus",
+                headline: "Tactica Schildwall vs. arbaletele cu repetiție: ce au arătat manevrele comune din Pădurea de Fier",
+                excerpt: "Zidul de scuturi al nordicilor și tehnologia de tragere rapidă a Imperiumului se completează perfect într-o luptă defensivă.",
+                body: [
+                    "La invitația Marelui Duce Jan Grunwald, un detașament experimental din Expo-Expo a participat la exerciții militare comune în poienile din Pădurea de Fier. Scopul a fost testarea modului în care *Schildwall*-ul (Zidul de Scuturi) nordic poate proteja trăgătorii cu arbalete cu repetiție în timpul reîncărcării.",
+                    "Rezultatele au depășit toate așteptările: niciun cavaler simulat nu a reușit să spargă frontul unit, iar tirul continuu de săgeți scurte deasupra scuturilor a descurajat orice asalt.",
+                    "Strategii celor două armate au decis să introducă această formație mixtă în manualul oficial de campanie."
+                ],
+                quote: "„Nordul aduce zidul de stejari și fier, noi aducem ploaia de săgeți.” — Titus Corvin",
+                comments: [
+                    { user: "Krieger_Nord", text: "Ne-am bucurat de exercițiu și apoi de berea caldă din tabără. O zi grozavă!" }
+                ]
+            },
+            {
+                id: 48,
+                featured: false,
+                category: "stiinta",
+                categoryLabel: "Știință & Maestrul Lykon",
+                date: "Anul XII al Eliberării • Ziua a 25-a a Lunii de Bronz",
+                author: "Elena Cartografa",
+                headline: "Școala de Strategie din Expo-Expo introduce jocurile de război pe tablă pentru cadeții de 12 ani",
+                excerpt: "Inspirate din biblioteca strategică a lui Stefanos, simulările tactice pe hartă pregătesc noua generație de comandanți.",
+                body: [
+                    "Începând din acest semestru, toți elevii de 12 ani ai Școlii de Strategie din Expo-Expo vor avea două ore săptămânale dedicate jocurilor de război pe tablă. Fiecare piesă de lemn reprezintă o legiune, un escadron de cavalerie, un car blindat sau un convoi de aprovizionare.",
+                    "Profesorii susțin că această metodă dezvoltă gândirea anticipativă, gestionarea resurselor și calmul sub presiune cu mult înainte ca tinerii să pună mâna pe o armă reală.",
+                    "Primul campionat școlar de strategie va avea loc la începutul toamnei, sub Cupola de Sticlă."
+                ],
+                quote: "„E mult mai ieftin să pierzi o legiune de lemn pe tablă decât zece soldați adevărați pe câmp.” — Directorul Școlii de Strategie",
+                comments: [
+                    { user: "Cadet_12", text: "E materia mea preferată! Ieri l-am învins pe colegul meu cu o ambuscadă dacică!" }
+                ]
+            },
+            {
+                id: 49,
+                featured: false,
+                category: "economie",
+                categoryLabel: "Economie & Rute",
+                date: "Anul XII al Eliberării • Ziua a 4-a a Lunii Secerișului",
+                author: "Octavian Trezorierul",
+                headline: "Prognoza maritimă pentru luna aceasta: vânt favorabil pe rutele spre Pământurile Aride",
+                excerpt: "Observatorul astronomic și meteorologic al portului anunță condiții ideale pentru convoaiele comerciale și expedițiile navale.",
+                body: [
+                    "Căpitănia Portului din Expo-Expo a emis buletinul meteorologic lunar pentru toate navele comerciale și militare. Curenții de aer dinspre nord-vest rămân constanți și blânzi pe toată durata lunii, reducând durata călătoriei până la porturile Regatului Kemet cu aproximativ patru zile.",
+                    "Nu sunt prognozate furtuni majore decât în zona extremă a fiordurilor nordice, unde se recomandă exclusiv circulația Drakkarelor Mecanizate.",
+                    "Negustorii de mirodenii, grâne și sticlă au început deja îmbarcările pentru a profita de fereastra favorabilă."
+                ],
+                quote: "„Când stelele sunt clare și vântul bate din pupa, până și marea pare să țină cu negustorii.” — Căpitanul Portului",
+                comments: [
+                    { user: "Marinar_Flota", text: "Pânzele sus și drum bun către sud!" }
+                ]
+            },
+            {
+                id: 50,
+                featured: false,
+                category: "monden",
+                categoryLabel: "Monden & Iulio",
+                date: "Anul XII al Eliberării • Ziua a 30-a a Lunii de Aur",
+                author: "Cronicarul Vesel",
+                headline: "Sondaj în Agora: 98% dintre cetățeni consideră că Iurin Zevzecul și Iulio au cele mai proaste armate din istorie",
+                excerpt: "Ceilalți 2% au crezut că întrebarea era o glumă și au votat tot din greșeală pentru „biscuiții moi”.",
+                body: [
+                    "Ultimul sondaj de opinie realizat printre cei peste 1.500 de cetățeni adunați duminică în Agora din Expo-Expo a confirmat un consens absolut: alianța dintre Iulio cel Tâmpit (1 victorie din ~21 de lupte) și Iurin Zevzecul (0 victorii oficiale) deține recordul istoric de incompetență militară.",
+                    "Întrebați ce calitate ar aprecia totuși la cei doi lideri, majoritatea respondenților au răspuns zâmbind că „cel puțin ne oferă material excelent de râs la taverna din colț în fiecare seară”.",
+                    "Arhiva Imperială a promis că va păstra acest capitol comic al istoriei ca o lecție vie despre cum *nu* trebuie condus un stat."
+                ],
+                quote: "„Fără ei, satiricii din Expo-Expo ar rămâne șomeri!” — Cetățean anonim din Agora",
+                comments: [
+                    { user: "Cronicarul_Sef", text: "Și astfel încheiem ediția jubiliară cu numărul 50 a Caesar News! Ave Imperium!" }
+                ]
+            }
+        ];
+
+        // AFIȘARE FEED ȘI CĂUTARE LIVE
+        function renderFeed() {
+            const feedEl = document.getElementById('news-feed');
+            const countEl = document.getElementById('article-count');
+            const query = document.getElementById('news-search').value.trim().toLowerCase();
+
+            const filtered = articles.filter(a => {
+                if (!query) return true;
+                return (
+                    a.headline.toLowerCase().includes(query) ||
+                    a.excerpt.toLowerCase().includes(query) ||
+                    a.categoryLabel.toLowerCase().includes(query) ||
+                    a.author.toLowerCase().includes(query) ||
+                    a.date.toLowerCase().includes(query)
+                );
+            });
+
+            countEl.textContent = `${filtered.length} ARTICOLE`;
+            feedEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                feedEl.innerHTML = '<p style="text-align:center; color:#a6957e; font-size:1.1rem; padding:40px 0;">Niciun articol nu corespunde căutării tale în Arhiva Caesar News.</p>';
+                return;
+            }
+
+            filtered.forEach(article => {
+                const card = document.createElement('article');
+                card.className = `news-card${article.featured ? ' featured' : ''}`;
+                card.onclick = () => openArticleModal(article.id);
+
+                card.innerHTML = `
+                    <div class="card-meta-top">
+                        <span class="tag-badge tag-${article.category}">${article.categoryLabel}</span>
+                        <span class="card-date">${article.date}</span>
+                    </div>
+                    <h2 class="card-headline">${article.headline}</h2>
+                    <p class="card-excerpt">${article.excerpt}</p>
+                    <div class="card-footer-line">
+                        <span>${article.author}</span>
+                        <span class="read-more">CITEȘTE ARTICOLUL →</span>
+                    </div>
+                `;
+                feedEl.appendChild(card);
+            });
+        }
+
+        // DESCHIDERE MODAL ARTICOL DETALIAT
+        function openArticleModal(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            document.getElementById('modal-tag-wrap').innerHTML = `
+                <span class="tag-badge tag-${article.category}">${article.categoryLabel}</span>
+            `;
+            document.getElementById('modal-headline').textContent = article.headline;
+            document.getElementById('modal-byline').textContent = `${article.author} • ${article.date}`;
+
+            let bodyHtml = article.body.map(p => `<p>${p}</p>`).join('');
+            if (article.quote) {
+                bodyHtml += `<blockquote class="modal-quote">${article.quote}</blockquote>`;
+            }
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+
+            const commentsWrap = document.getElementById('modal-comments');
+            if (article.comments && article.comments.length > 0) {
+                let cHtml = `<h4>Reacții din Agora (${article.comments.length})</h4>`;
+                article.comments.forEach(c => {
+                    cHtml += `
+                        <div class="comment-item">
+                            <strong>${c.user}:</strong> ${c.text}
+                        </div>
+                    `;
+                });
+                commentsWrap.innerHTML = cHtml;
+                commentsWrap.style.display = 'block';
+            } else {
+                commentsWrap.style.display = 'none';
+            }
+
+            document.getElementById('article-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ÎNCHIDERE MODAL
+        function closeModal() {
+            document.getElementById('article-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target.id === 'article-modal') {
+                closeModal();
+            }
+        }
+
+        // Închidere cu tasta ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Inițializare la încărcarea paginii
+        renderFeed();
+    </script>
+</body>
+</html>
