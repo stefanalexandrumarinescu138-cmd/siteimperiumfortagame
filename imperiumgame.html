@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIUM — Arhiva Oficială & Atlasul Imperial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0908;
+      --bg-panel: #14100d;
+      --bg-card: #1a1511;
+      --bg-card-hover: #241d17;
+      --gold: #d4af37;
+      --gold-bright: #f2cf66;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --bronze: #8c6239;
+      --crimson: #8f1d1d;
+      --crimson-bright: #b82a2a;
+      --parchment: #e8dcc4;
+      --text-main: #f1e9da;
+      --text-muted: #b3a48d;
+      --cyan-hud: #3cc6d9;
+      --radius: 10px;
+      --shadow-imperial: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(143, 29, 29, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+        var(--bg-deep);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Bara de navigatie sticky */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 2.2rem;
+      background: rgba(11, 9, 8, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      background: radial-gradient(circle, rgba(212,175,55,0.25), transparent 70%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.25s, text-shadow 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Container general pentru sectiuni */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      color: var(--parchment);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-subtitle {
+      max-width: 780px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Grid-uri si Carduri reutilizabile */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-imperial);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #0e0b09;
+      cursor: zoom-in;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card-img-wrap.tall img {
+      height: 300px;
+    }
+
+    .card-img-wrap.wide img {
+      height: 380px;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 9, 8, 0.85);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-bright);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 1.35rem 1.45rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.04em;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .card-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--parchment);
+      opacity: 0.85;
+    }
+
+    /* Butoane si Tab-uri */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #a67c1f);
+      color: #0e0b09;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f2cf66, #c59b2d);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(20, 16, 13, 0.7);
+      border-color: var(--gold-dim);
+      color: var(--parchment);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.2rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-dim);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 100%;
+      padding: 0;
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 1px solid var(--gold-dim);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.32) contrast(1.08);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,9,8,0.45) 0%, rgba(11,9,8,0.75) 65%, #0b0908 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      padding: 3rem 1.8rem;
+    }
+
+    .hero-motto {
+      font-family: var(--font-display);
+      color: var(--gold-bright);
+      letter-spacing: 0.25em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 900;
+      color: var(--parchment);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-desc {
+      color: #d8ccb5;
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .divider {
+      height: 1px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 3, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1100px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 8px;
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: var(--parchment);
+      font-family: var(--font-display);
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-bright);
+      font-size: 1.4rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .topbar { padding: 0.8rem 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARA DE NAVIGATIE -->
+  <header class="topbar">
+    <a href="#acasa" class="brand">
+      <span class="brand-emblem">SPQR</span>
+      IMPERIUM
+    </a>
+    <ul class="nav-links">
+      <li><a href="#structura">Structură</a></li>
+      <li><a href="#epoci">Epoci</a></li>
+      <li><a href="#harti">Hărți</a></li>
+      <li><a href="#armate">Armate</a></li>
+      <li><a href="#conducatori">Conducători</a></li>
+      <li><a href="#ascensiuni">Ascensiuni</a></li>
+      <li><a href="#masinarii">Inginerie</a></li>
+      <li><a href="#dosare">Dosare</a></li>
+    </ul>
+  </header>
+
+  <!-- SECTIUNEA 1: HERO -->
+  <section id="acasa" class="hero">
+    <img src="Structura.png" alt="Panorama Imperium" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-motto">Integratio sine destructione</div>
+      <h1 class="hero-title">IMPERIUM</h1>
+      <p class="hero-desc">
+        Arhiva oficială și atlasul strategic al Imperiumului condus de <strong>Imperator Caesar Stefanos Alexos</strong>. 
+        Descoperă structura politică, hărțile geopolitice, legiunile, cronicile ascensiunii liderilor și mașinăriile cu abur 
+        care au redefinit echilibrul continentului.
+      </p>
+      <div class="hero-actions">
+        <a href="#structura" class="btn btn-gold">Explorează Structura</a>
+        <a href="#harti" class="btn btn-outline">Deschide Atlasul</a>
+        <a href="#ascensiuni" class="btn btn-outline">Cronicile Liderilor</a>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 2: STRUCTURA STATULUI & ADMINISTRATIE -->
+  <section id="structura">
+    <div class="section-header">
+      <div class="section-kicker">Arhitectura Politică & Guvernanță</div>
+      <h2 class="section-title">Structura Statului Imperium</h2>
+      <p class="section-subtitle">
+        Un model hibrid de autoritate imperială, autonomie provincială și alianțe strategice, centrat pe
+        <strong>Expo-Expo</strong> și consolidat prin tratate care îmbină disciplina militară cu inginerie și diplomație.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 2.2rem;">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Structura (1).png', 'Structura (1) — Organizarea provincială și ierarhia Imperiumului')">
+          <span class="badge">Planșă Oficială · PNG</span>
+          <img src="Structura (1).png" alt="Structura (1) a Imperiumului" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ierarhia Imperială & Comandamentul</h3>
+          <p class="card-text">
+            În vârful piramidei se află <strong>Imperator Caesar Stefanos Alexos</strong>, sprijinit de Consiliul
+            Strategic din Expo-Expo. Ramura militară este condusă de <em>Magister Militum</em> (Titus Corvin) și de
+            Amiralitatea (Helena Cassia), în timp ce direcția tehnologică și de informații funcționează prin atelierele
+            lui Lykon și rețeaua lui Kaelen din Umbre.
+          </p>
+          <div class="card-meta">
+            <span>Centru: Expo-Expo</span>
+            <span>Doctrină: Integratio</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Structura (2).png', 'Structura (2) — Rețeaua de alianțe, provincii și echilibrul regional')">
+          <span class="badge">Planșă Oficială · PNG</span>
+          <img src="Structura (2).png" alt="Structura (2) — Alianțe și zone de influență" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Federația Provinciilor & Zonele Tampon</h3>
+          <p class="card-text">
+            Dincolo de nucleul imperial, statul gestionează cetățile montane ale Daciei Libere (prin Uniunea
+            <em>Brez-on</em>), legăturile cu Nordul și schimburile cu Regatul Kemet. La granițele instabile,
+            echilibrul cu zona <em>Middle</em> este menținut pragmatic prin contacte diplomatice și descurajare.
+          </p>
+          <div class="card-meta">
+            <span>Model: Hibrid Imperial</span>
+            <span>Control: Frontiere & Rute</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Uniunea Brez-on (Dacia Liberă)</h3>
+          <p class="card-text">
+            Alianță dinastică și militară cu <strong>Prințesa Andrada</strong>. Integrează cetățile montane
+            <em>Dava</em> și Garda Montană Dacică în apărarea flancului nord-carpatic, oferind infanterie de șoc
+            adaptată terenului accidentat.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Pactul Stejarului Sacru</h3>
+          <p class="card-text">
+            Acord strategic cu <strong>Jan Grunwald</strong> (Mare Duce al Confederației Nordice). Garantează
+            aprovizionarea cu cherestea, fier nordic și sprijin de flanc în campaniile de iarnă și în apele reci.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Tratatul Sema-Tawy & Mirodeniilor</h3>
+          <p class="card-text">
+            Cooperare economică și științifică cu <strong>Regina Nefertari</strong> (Regatul Kemet) pentru grâne,
+            alchimie și astronomie, dublată de acordurile maritime securizate de flota imperială.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 3: CRONOLOGIE & EPOCILE IMPERIUMULUI -->
+  <section id="epoci">
+    <div class="section-header">
+      <div class="section-kicker">Axa Temporală a Lumii</div>
+      <h2 class="section-title">Epocile Imperiumului</h2>
+      <p class="section-subtitle">
+        De la primele fortificații și rivalitățile din jurul Lacului Haosului până la consolidarea Imperiumului
+        și fuziunea dintre oțel, alchimie și viziune imperială.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="card-img-wrap wide" onclick="openLightbox('Epocile Imperium.png', 'Epocile Imperium — Cronologia completă a marilor etape')">
+        <span class="badge">Planșă Cronologică · PNG</span>
+        <img src="Epocile Imperium.png" alt="Epocile Imperium" />
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Tablou Sinoptic al Erelor</h3>
+        <p class="card-text">
+          Selectează o epocă de mai jos pentru a inspecta dinamica puterii, actorii principali și punctul de cotitură
+          care a împins universul spre etapa următoare.
+        </p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Epocile Imperiumului">
+      <button class="tab-btn active" data-tab="era-1">I. Zorii & Stepă</button>
+      <button class="tab-btn" data-tab="era-2">II. Tirania & Fractura</button>
+      <button class="tab-btn" data-tab="era-3">III. Ascensiunea & Brez-on</button>
+      <button class="tab-btn" data-tab="era-4">IV. Oțel, Abur & Echilibru</button>
+    </div>
+
+    <div id="era-1" class="tab-panel active">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Epoca I — Zorii Triburilor, Kemet și Stepă</h3>
+          <p class="card-text">
+            Perioada formării identităților regionale: confederațiile călare din stepă, ascensiunea hunilor din
+            Panonium sub Pista, consolidarea Regatului Kemet sub Regina Nefertari și primele forje nordice ale lui
+            Jan Grunwald. Rutele comerciale sunt fragile, iar granițele se definesc prin raiduri și pacte locale.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="era-2" class="tab-panel">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Epoca II — Tirania Fundației & Ambițiile lui Iulio</h3>
+          <p class="card-text">
+            Rados (zis Radu) își impune dominația dură în jurul Lacului Haosului, transformând tributul și cetățile
+            în instrumente de constrângere. În paralel, campanii haotice și autoproclamări — precum episoadele lui
+            Iulio — erodează prestigiul vechilor comandamente și pregătesc terenul pentru o reformă radicală.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="era-3" class="tab-panel">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Epoca III — Ascensiunea lui Stefanos & Uniunea Brez-on</h3>
+          <p class="card-text">
+            Imperator Caesar Stefanos Alexos unește disciplina imperială cu Dacia Liberă prin alianța cu Prințesa
+            Andrada. Legiunile conduse de Titus Corvin și flota Helenei Cassia reconfigurează teatrul de operațiuni,
+            în timp ce rețeaua lui Kaelen și academia lui Petricus transformă strategia în știință aplicată.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="era-4" class="tab-panel">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Epoca IV — Ingineria lui Lykon & Ordinea Cyber-Imperială</h3>
+          <p class="card-text">
+            Expo-Expo devine polul inovației: cupole de sticlă și oțel, mașinării blindate cu abur, cifruri și
+            cronici arhivate (<em>Caesar News</em>). Echilibrul continentului se susține prin descurajare, tratate
+            (<em>Sema-Tawy</em>, <em>Pactul Stejarului Sacru</em>) și supravegherea zonelor tampon precum <em>Middle</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 4: ATLAS CARTOGRAFIC -->
+  <section id="harti">
+    <div class="section-header">
+      <div class="section-kicker">Geografie Strategică & Frontiere</div>
+      <h2 class="section-title">Atlasul Cartografic al Imperiumului</h2>
+      <p class="section-subtitle">
+        Trei straturi cartografice complementare pentru a urmări evoluția granițelor, culoarele de marș,
+        bazinele fluviale și zonele de influență ale marilor puteri.
+      </p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Straturi Atlas Cartografic">
+      <button class="tab-btn active" data-tab="map-1">Harta 1 · Bazin & Frontiere</button>
+      <button class="tab-btn" data-tab="map-2">Harta 2 · Rute & Cetăți</button>
+      <button class="tab-btn" data-tab="map-3">Harta 3 · Sfera Completă</button>
+    </div>
+
+    <div id="map-1" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-img-wrap tall" onclick="openLightbox('Harta 1.png', 'Harta 1 — Conturul strategic și punctele de control')">
+            <span class="badge">Atlas · PNG</span>
+            <img src="Harta 1.png" alt="Harta 1 a Imperiumului" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Harta 1 — Conturul Strategic</h3>
+            <p class="card-text">
+              Evidențiază raportul dintre nucleul imperial, trecătorile montane ale Daciei Libere și coridoarele
+              expuse raidurilor de stepă. Ideală pentru citirea liniilor de apărare inițiale.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">Note Geopolitice · Strat I</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              Punctele cheie de supraveghere monitorizate de statul major din Expo-Expo:
+            </p>
+            <ul style="color: var(--text-muted); padding-left: 1.2rem; display: grid; gap: 0.6rem; font-size: 0.92rem;">
+              <li><strong>Nordul Carpatic:</strong> legătura cu <em>Dava</em> și Garda Montană Dacică.</li>
+              <li><strong>Lacul Haosului:</strong> zonă de fricțiune istorică asociată tiraniei lui Rados.</li>
+              <li><strong>Flancul Panonic:</strong> monitorizarea mobilității hune sub Pista.</li>
+              <li><strong>Zona Middle:</strong> coridor tampon gestionat prin diplomație și descurajare.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-2" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-img-wrap tall" onclick="openLightbox('Harta 2.png', 'Harta 2 — Rețeaua de aprovizionare, porturi și garnizoane')">
+            <span class="badge">Atlas · PNG</span>
+            <img src="Harta 2.png" alt="Harta 2 a Imperiumului" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Harta 2 — Logistica & Rutele Maritime</h3>
+            <p class="card-text">
+              Accent pe conexiunile comerciale, rutele mirodeniilor securizate de Amiralul Helena Cassia și
+              fluxurile de cereale și alchimie legate de Regatul Kemet.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">Note Geopolitice · Strat II</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              Infrastructura care susține marșurile de lungă durată:
+            </p>
+            <ul style="color: var(--text-muted); padding-left: 1.2rem; display: grid; gap: 0.6rem; font-size: 0.92rem;">
+              <li><strong>Apeducte & Drumuri Imperiale:</strong> deplasare rapidă pentru legiuni și trenuri de asediu.</li>
+              <li><strong>Porturile Flotei:</strong> baze pentru testarea Focului Lichid Alchimic și escortă.</li>
+              <li><strong>Noduri de Informații:</strong> puncte de releu pentru cifrul de bronz al lui Kaelen.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-3" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-img-wrap tall" onclick="openLightbox('Harta 3.png', 'Harta 3 — Panorama geopolitică extinsă a alianțelor')">
+            <span class="badge">Atlas · PNG</span>
+            <img src="Harta 3.png" alt="Harta 3 a Imperiumului" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Harta 3 — Echilibrul Continental</h3>
+            <p class="card-text">
+              Cadru de ansamblu asupra marilor blocuri: Imperiumul, Confederația Nordică (Jan Grunwald),
+              Regatul Kemet (Nefertari), stepele lui Vaelen și vecinătățile instabile.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title">Note Geopolitice · Strat III</h3>
+            <p class="card-text" style="margin-bottom: 0.9rem;">
+              Prioritățile strategice ale Consiliului Imperial:
+            </p>
+            <ul style="color: var(--text-muted); padding-left: 1.2rem; display: grid; gap: 0.6rem; font-size: 0.92rem;">
+              <li><strong>Evitarea războiului pe trei fronturi:</strong> menținerea păcii nordice prin <em>Pactul Stejarului Sacru</em>.</li>
+              <li><strong>Securitate sudică:</strong> consolidarea tratatului <em>Sema-Tawy</em>.</li>
+              <li><strong>Proiecție tehnologică:</strong> desfășurarea mașinăriilor lui Lykon pe direcțiile de asediu.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 5: ARMATE & TEATRUL DE RAZBOI -->
+  <section id="armate">
+    <div class="section-header">
+      <div class="section-kicker">Doctrină Militară & Front</div>
+      <h2 class="section-title">Armatele Imperiumului & Marile Oști</h2>
+      <p class="section-subtitle">
+        Comparație între forțele regulate ale Imperiumului, trupele montane dacice, cavaleria de stepă și
+        formațiunile rivale care au modelat campaniile majore.
+      </p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 2.2rem;">
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Armata 1.jpeg', 'Armata 1 — Legiunile Imperiale & Doctrina Testudo')">
+          <span class="badge">Oaste · JPEG</span>
+          <img src="Armata 1.jpeg" alt="Armata 1" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Legiunile Imperiale</h3>
+          <p class="card-text">
+            Nucleul greu al Imperiumului, coordonat de <em>Magister Militum</em> Titus Corvin. Disciplină de marș,
+            scuturi suprapuse, asedii metodice și sprijin de inginerie de câmp.
+          </p>
+          <div class="card-meta">
+            <span>Rol: Linie & Asediu</span>
+            <span>Bază: Expo-Expo</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Armata 2.jpeg', 'Armata 2 — Garda Montană Dacică & Uniunea Brez-on')">
+          <span class="badge">Oaste · JPEG</span>
+          <img src="Armata 2.jpeg" alt="Armata 2" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Oastea Dacică Imperială</h3>
+          <p class="card-text">
+            Forțe de șoc și apărare alpină legate de Dacia Liberă și Prințesa Andrada. Excelente în ambuscade,
+            trecători stâncoase și contraatacuri rapide pe flancuri.
+          </p>
+          <div class="card-meta">
+            <span>Rol: Șoc & Munte</span>
+            <span>Pact: Brez-on</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Armata 3.jpeg', 'Armata 3 — Cavaleria Stepei & Oastea lui Vaelen / Pista')">
+          <span class="badge">Oaste · JPEG</span>
+          <img src="Armata 3.jpeg" alt="Armata 3" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cavaleria Stepei & Panonium</h3>
+          <p class="card-text">
+            Mobilitate extremă, arcași călare și manevre de încercuire specifice confederațiilor lui Vaelen și
+            regatului hun condus de Pista. Periculoase în câmp deschis fără formații închise.
+          </p>
+          <div class="card-meta">
+            <span>Rol: Manevră & Raid</span>
+            <span>Front: Stepă / Vest</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Armata 4.jpeg', 'Armata 4 — Formațiuni de Tiranie, Nord & Mercenari')">
+          <span class="badge">Oaste · JPEG</span>
+          <img src="Armata 4.jpeg" alt="Armata 4" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Garnizoanele Tiraniei & Nordului</h3>
+          <p class="card-text">
+            Trupe dure asociate controlului fiscal și fortificațiilor din jurul Lacului Haosului (sub influența
+            lui Rados), alături de detașamente nordice și mercenari integrați în logistică.
+          </p>
+          <div class="card-meta">
+            <span>Rol: Garnizoană & Flanc</span>
+            <span>Status: Mixt</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap wide" onclick="openLightbox('Lupta.png', 'Lupta — Scenă de confruntare majoră și ciocnire de doctrine')">
+        <span class="badge">Teatru de Război · PNG</span>
+        <img src="Lupta.png" alt="Lupta — Confruntare majoră" />
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Analiza Frontului — Ciocnirea Doctrinelor</h3>
+        <p class="card-text">
+          Marile bătălii ale universului <em>Imperium</em> se decid la intersecția dintre coeziunea infanteriei,
+          informațiile filtrate prin rețeaua lui Ianis și Kaelen, și capacitatea de a susține linia până la sosirea
+          mașinăriilor de sprijin.
+        </p>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 6: PANTEONUL CONDUCATORILOR -->
+  <section id="conducatori">
+    <div class="section-header">
+      <div class="section-kicker">Consiliul Suprem & Comandanți</div>
+      <h2 class="section-title">Conducătorii, Generalii și Aliații Imperiumului</h2>
+      <p class="section-subtitle">
+        Portretele de grup și fișele operaționale ale celor care comandă legiunile, flota, atelierele,
+        rețeaua de informații și alianțele strategice din jurul lui <strong>Imperator Caesar Stefanos Alexos</strong>.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 2.2rem;">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Conducatori 1.jpeg', 'Conducatori 1 — Consiliul de grup al Imperiumului')">
+          <span class="badge">Consiliu · JPEG</span>
+          <img src="Conducatori 1.jpeg" alt="Conducatori 1" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Adunarea Comandamentului (Planșa I)</h3>
+          <p class="card-text">
+            Cadru de ansamblu cu nucleul de decizie al Imperiumului: conducerea supremă, statul major,
+            aliații din Dacia Liberă și Nord, inginerii și reprezentanții marilor tratate.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Conducatori 2.jpeg', 'Conducatori 2 — Perspectivă complementară asupra liderilor')">
+          <span class="badge">Consiliu · JPEG</span>
+          <img src="Conducatori 2.jpeg" alt="Conducatori 2" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Adunarea Comandamentului (Planșa II)</h3>
+          <p class="card-text">
+            Varianta complementară a galeriei de lideri și generali, utilă pentru compararea costumelor,
+            însemnelor de rang și arhetipurilor vizuale în arhiva oficială.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Imperator Caesar Stefanos Alexos</h3>
+          <p class="card-text">
+            Suveranul suprem al Imperiumului. Unește legitimitatea imperială cu viziunea de integrare și
+            modernizare, coordonând atât campaniile majore, cât și arhitectura diplomatică a continentului.
+          </p>
+          <div class="card-meta"><span>Rang: Imperator</span><span>Front: Central</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Titus Corvin</h3>
+          <p class="card-text">
+            <em>Magister Militum</em> și comandantul suprem al legiunilor. Arhitectul asediului asupra Fortăreței
+            din Lacul Haosului și al adaptării defensive <em>Testudo</em> împotriva arcașilor călare.
+          </p>
+          <div class="card-meta"><span>Rang: General Suprem</span><span>Specializare: Asediu</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Amiralul Helena Cassia</h3>
+          <p class="card-text">
+            Comandanta flotei imperiale. Securizează culoarele maritime, a negociat Tratatul Mirodeniilor și
+            coordonează testele navale cu Foc Lichid Alchimic.
+          </p>
+          <div class="card-meta"><span>Rang: Amiral</span><span>Domeniu: Naval</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Prințesa Andrada</h3>
+          <p class="card-text">
+            Reprezentanta Daciei Libere și partenera strategică din Uniunea <em>Brez-on</em>. Conduce cetățile
+            montane <em>Dava</em> și coordonează Garda Montană Dacică.
+          </p>
+          <div class="card-meta"><span>Rang: Prințesă</span><span>Pact: Brez-on</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Andrei</h3>
+          <p class="card-text">
+            Tânăr șef de bază și strateg cu palmares ridicat (~83% rată de succes, 10 victorii din 12 bătălii),
+            reper operațional pentru cadeții formați la Expo-Expo.
+          </p>
+          <div class="card-meta"><span>Rang: Comandant</span><span>Profil: Tactică</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Ianis</h3>
+          <p class="card-text">
+            Strateg militar și informațional (15 victorii consecutive, 80–85% rată de succes), specializat în
+            anticiparea mișcărilor inamice și corelarea recunoașterii.
+          </p>
+          <div class="card-meta"><span>Rang: Strateg</span><span>Domeniu: Intel</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Răzvan</h3>
+          <p class="card-text">
+            Comandant de mercenari pragmatic (peste 35 de confruntări, ~85% rată de succes), trecut din orbita
+            lui Iulio în serviciul imperial pentru paza rutelor și logistică rapidă.
+          </p>
+          <div class="card-meta"><span>Rang: Comandant</span><span>Domeniu: Logistică</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Maestrul Lykon</h3>
+          <p class="card-text">
+            Inginerul-șef din Expo-Expo. Proiectantul cupolelor de sticlă și oțel, apeductelor, arbaletelor
+            cu repetiție și mașinăriilor blindate cu abur.
+          </p>
+          <div class="card-meta"><span>Rang: Inginer-Șef</span><span>Centru: Expo-Expo</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Kaelen din Umbre</h3>
+          <p class="card-text">
+            Maestrul Spionajului. Coordonează rețeaua ocultă a Imperiumului și cifrul diplomatic rotativ din
+            bronz pentru comunicații securizate.
+          </p>
+          <div class="card-meta"><span>Rang: Spion-Șef</span><span>Domeniu: Cifre</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Jan Grunwald</h3>
+          <p class="card-text">
+            Mare Duce al Confederației Nordice. Aliat al Imperiumului prin <em>Pactul Stejarului Sacru</em>,
+            aducând forje, oțel nordic și rezistență în campaniile reci.
+          </p>
+          <div class="card-meta"><span>Rang: Mare Duce</span><span>Bloc: Nord</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Regina Nefertari</h3>
+          <p class="card-text">
+            Suverana Regatului Kemet. Parteneră în <em>Tratatul Sema-Tawy</em>, garantând schimburi de grâne,
+            alchimie și observații astronomice.
+          </p>
+          <div class="card-meta"><span>Rang: Regină</span><span>Bloc: Kemet</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Petricus</h3>
+          <p class="card-text">
+            Fost mercenar reabilitat, devenit asistent strategic, astronom și filozof al puterii la Academia din
+            Expo-Expo, cu lucrări dedicate construcțiilor și echilibrului statal.
+          </p>
+          <div class="card-meta"><span>Rang: Savant</span><span>Instituție: Academia</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 7: CRONICILE ASCENSIUNII — PARTEA I -->
+  <section id="ascensiuni">
+    <div class="section-header">
+      <div class="section-kicker">Biografii Vizuale în 4 Etape</div>
+      <h2 class="section-title">Cronicile Ascensiunii — Partea I</h2>
+      <p class="section-subtitle">
+        Traiectoriile de formare, comandă și consacrare ale liderilor care au definit nucleul imperial,
+        tirania din jurul Lacului Haosului, stepele și Confederația Nordică.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Alexos.jpeg', 'Ascensiunea lui Alexos — Etapele de formare ale Imperatorului')">
+          <span class="badge">Imperium · JPEG</span>
+          <img src="Ascensiunea lui Alexos.jpeg" alt="Ascensiunea lui Alexos" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Stefanos Alexos</h3>
+          <p class="card-text">
+            De la ucenicia strategică și primele campanii de consolidare până la coroana imperială. Planșa
+            ilustrează echilibrul dintre rigoarea militară, diplomația alianțelor și proiectul de integrare
+            al Expo-Expo.
+          </p>
+          <div class="card-meta"><span>Facțiune: Imperium</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Rados.jpeg', 'Ascensiunea lui Rados — Ridicarea tiraniei în jurul Lacului Haosului')">
+          <span class="badge">Tiranie · JPEG</span>
+          <img src="Ascensiunea lui Rados.jpeg" alt="Ascensiunea lui Rados" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Rados (Radu)</h3>
+          <p class="card-text">
+            Cronica unei puteri construite prin constrângere, fortificații și control fiscal dur. Reprezintă
+            antiteza doctrinei <em>Integratio sine destructione</em> și punctul de tensiune care a cerut
+            intervenția legiunilor.
+          </p>
+          <div class="card-meta"><span>Facțiune: Tirania Fundației</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Valeen.jpeg', 'Ascensiunea lui Valeen — Drumul spre Stăpânul Stepelor')">
+          <span class="badge">Stepă · JPEG</span>
+          <img src="Ascensiunea lui Valeen.jpeg" alt="Ascensiunea lui Valeen" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Valeen (Vaelen)</h3>
+          <p class="card-text">
+            De la arcașul călare și șeful de clan până la unificarea triburilor din stepă. Subliniază viteza,
+            manevra și presiunea constantă pe care cavaleria nomadă o exercită asupra frontierelor fortificate.
+          </p>
+          <div class="card-meta"><span>Facțiune: Imperiul Stepelor</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Jan Grunwald.jpeg', 'Ascensiunea lui Jan Grunwald — Mare Duce al Nordului')">
+          <span class="badge">Nord · JPEG</span>
+          <img src="Ascensiunea lui Jan Grunwald.jpeg" alt="Ascensiunea lui Jan Grunwald" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Jan Grunwald</h3>
+          <p class="card-text">
+            De la vânătorul din Pădurea de Fier și ucenicul de forjă la conducătorul Confederației Nordice.
+            Legătura sa cu oțelul și disciplina de clan stă la baza <em>Pactului Stejarului Sacru</em>.
+          </p>
+          <div class="card-meta"><span>Facțiune: Confederația Nordică</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 8: CRONICILE ASCENSIUNII — PARTEA II -->
+  <section id="ascensiuni-2">
+    <div class="section-header">
+      <div class="section-kicker">Biografii Vizuale · Continuare</div>
+      <h2 class="section-title">Cronicile Ascensiunii — Partea II</h2>
+      <p class="section-subtitle">
+        Traiectoriile regelui hun din Panonium, ale suveranei din Kemet și ale celui mai imprevizibil
+        personaj din cronicile agorei.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Pista.jpeg', 'Ascensiunea lui Pista — Rege hun din Panonium')">
+          <span class="badge">Panonium · JPEG</span>
+          <img src="Ascensiunea lui Pista.jpeg" alt="Ascensiunea lui Pista" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Pista</h3>
+          <p class="card-text">
+            De la călărețul de stepă și căpetenia de oaste până la consolidarea coroanei hune în Panonium.
+            Un actor de graniță a cărui mobilitate obligă legiunile să păstreze rezerve rapide.
+          </p>
+          <div class="card-meta"><span>Facțiune: Huni / Panonium</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Nefertari.jpeg', 'Ascensiunea Reginei Nefertari — Regatul Kemet')">
+          <span class="badge">Kemet · JPEG</span>
+          <img src="Ascensiunea lui Nefertari.jpeg" alt="Ascensiunea Reginei Nefertari" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea Reginei Nefertari</h3>
+          <p class="card-text">
+            De la ucenicia din templu și sfatul regal la comanda în război și tronul Kemetului. Îmbină
+            autoritatea rituală cu pragmatismul alianței <em>Sema-Tawy</em>.
+          </p>
+          <div class="card-meta"><span>Facțiune: Regatul Kemet</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Ascensiunea lui Iulio.jpeg', 'Ascensiunea lui Iulio — Comandant autoproclamat')">
+          <span class="badge">Cronica Agorei · JPEG</span>
+          <img src="Ascensiunea lui Iulio.jpeg" alt="Ascensiunea lui Iulio" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Ascensiunea lui Iulio</h3>
+          <p class="card-text">
+            De la aritmetica rebelă și discursurile de pe butoi la „marile ofensive” cu provizii pierdute pe drum
+            și lecții severe de disciplină. Contrastează comic cu rigoarea statului major.
+          </p>
+          <div class="card-meta"><span>Facțiune: Autoproclamat</span><span>Format: .jpeg</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 9: ARSENALUL MECANIC & CONSTRUCTII -->
+  <section id="masinarii">
+    <div class="section-header">
+      <div class="section-kicker">Inginerie Imperială & Infrastructură</div>
+      <h2 class="section-title">Mașinăriile cu Abur & Lucrările lui Petricus</h2>
+      <p class="section-subtitle">
+        Sinteza dintre prototipurile mecanice dezvoltate sub impulsul atelierelor din Expo-Expo (inspirate de
+        Maestrul Lykon) și planșele de arhitectură/infrastructură catalogate în dosarele lui Petricus.
+      </p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom: 2.5rem;">
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Masinaria 1.jpeg', 'Mașinăria 1 — Unitate grea de tracțiune și asediu')">
+          <span class="badge">Arsenal · JPEG</span>
+          <img src="Masinaria 1.jpeg" alt="Masinaria 1" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Mașinăria I — Colosul de Asediu</h3>
+          <p class="card-text">
+            Platformă blindată cu abur destinată deschiderii breșelor în curtinele fortificate și susținerii
+            avansului legiunilor în teren accidentat.
+          </p>
+          <div class="card-meta"><span>Clasă: Asediu</span><span>Propulsie: Abur</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Masinaria 2.jpeg', 'Mașinăria 2 — Sprijin mobil și baraj defensiv')">
+          <span class="badge">Arsenal · JPEG</span>
+          <img src="Masinaria 2.jpeg" alt="Masinaria 2" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Mașinăria II — Bastionul Mobil</h3>
+          <p class="card-text">
+            Structură articulată concepută pentru a fixa flancurile împotriva șarjelor rapide și a oferi
+            adăpost arbaletelor cu repetiție.
+          </p>
+          <div class="card-meta"><span>Clasă: Defensivă</span><span>Propulsie: Abur</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Masinaria 3.jpeg', 'Mașinăria 3 — Logistică grea și trecere de vad')">
+          <span class="badge">Arsenal · JPEG</span>
+          <img src="Masinaria 3.jpeg" alt="Masinaria 3" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Mașinăria III — Tractorul de Campanie</h3>
+          <p class="card-text">
+            Vehicul de tracțiune pentru piese de artilerie, provizii și materiale de podire, esențial în
+            menținerea ritmului de marș.
+          </p>
+          <div class="card-meta"><span>Clasă: Logistică</span><span>Propulsie: Abur</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap" onclick="openLightbox('Masinaria 4.jpeg', 'Mașinăria 4 — Prototip experimental de câmp')">
+          <span class="badge">Arsenal · JPEG</span>
+          <img src="Masinaria 4.jpeg" alt="Masinaria 4" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Mașinăria IV — Experimentul Expo-Expo</h3>
+          <p class="card-text">
+            Configurație avansată de test, combinând blindajul stratificat cu transmisii experimentale și
+            senzori optici de observare.
+          </p>
+          <div class="card-meta"><span>Clasă: Prototip</span><span>Status: Testare</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Constructii Petricus.png', 'Construcții Petricus — Planșa I de arhitectură strategică')">
+          <span class="badge">Arhitectură · PNG</span>
+          <img src="Constructii Petricus.png" alt="Constructii Petricus" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Construcții Petricus (I)</h3>
+          <p class="card-text">
+            Ansambluri fortificate, rețele de apeducte și puncte de observație concepute pentru a lega
+            garnizoanele de centrele de producție.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Constructii Petricus (2).png', 'Construcții Petricus (2) — Extinderi urbane și cupole')">
+          <span class="badge">Arhitectură · PNG</span>
+          <img src="Constructii Petricus (2).png" alt="Constructii Petricus (2)" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Construcții Petricus (II)</h3>
+          <p class="card-text">
+            Integrarea structurilor civice cu apărarea: piețe de comandă, depozite blindate și galerii
+            acoperite inspirate de estetica Expo-Expo.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Constructii Petricus (3).png', 'Construcții Petricus (3) — Complexe de frontieră și observatoare')">
+          <span class="badge">Arhitectură · PNG</span>
+          <img src="Constructii Petricus (3).png" alt="Constructii Petricus (3)" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Construcții Petricus (III)</h3>
+          <p class="card-text">
+            Lucrări de graniță și turnuri de semnalizare dedicate astronomiei aplicate, comunicațiilor și
+            controlului culoarelor strategice.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <!-- SECTIUNEA 10: DOSARE PETRICUS & SATIRA DIN AGORA -->
+  <section id="dosare">
+    <div class="section-header">
+      <div class="section-kicker">Arhivă Savantă & Pamflete</div>
+      <h2 class="section-title">Dosarele lui Petricus & Cronica Iulio</h2>
+      <p class="section-subtitle">
+        Observațiile astronomice și filosofice ale lui Petricus, alături de episoadele satirice din Agora
+        care completează tabloul uman al universului <em>Imperium</em>.
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 3rem;">
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Petricus.png', 'Dosar Petricus — Studii de astronomie și filozofia puterii')">
+          <span class="badge">Dosar · PNG</span>
+          <img src="Petricus.png" alt="Petricus" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Codexul Petricus</h3>
+          <p class="card-text">
+            Sinteză de astronomie, cartografie și teorie a guvernanței redactată de fostul mercenar devenit
+            savant la Academia din Expo-Expo.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Iulio 1.png', 'Iulio 1 — Pamflet ilustrat din Agora')">
+          <span class="badge">Satiră · PNG</span>
+          <img src="Iulio 1.png" alt="Iulio 1" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cronica Iulio (I)</h3>
+          <p class="card-text">
+            Prima planșă satirică dedicată improvizațiilor tactice, discursurilor grandilocvente și
+            calculului logistic discutabil al lui Iulio.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap tall" onclick="openLightbox('Iulio 2.png', 'Iulio 2 — Consecințele disciplinare în Senatus')">
+          <span class="badge">Satiră · PNG</span>
+          <img src="Iulio 2.png" alt="Iulio 2" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cronica Iulio (II)</h3>
+          <p class="card-text">
+            Continuarea dosarului umoristic, păstrată într-un colț dedicat pentru a nu dilua rigoarea
+            cronicilor imperiale principale.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- HUB MULTIVERS -->
+    <div class="card" style="background: var(--bg-panel); border-color: var(--gold-dim);">
+      <div class="card-body" style="padding: 2rem;">
+        <div class="section-kicker" style="margin-bottom: 0.4rem;">Ecosistemul Extins</div>
+        <h3 class="card-title" style="font-size: 1.45rem;">Hub Multivers & Portale Conectate</h3>
+        <p class="card-text" style="margin-bottom: 1.4rem;">
+          Acest atlas face parte din arhiva <em>Imperium</em> și se leagă direct de celelalte module locale și
+          web din proiectul tău:
+        </p>
+        <div class="grid-3">
+          <div class="card" style="box-shadow: none;">
+            <div class="card-body">
+              <h4 class="card-title">Caesar News</h4>
+              <p class="card-text" style="margin-bottom: 0.9rem;">
+                Buletinele, depeșele de pe front și cronicile scurte ale Imperiumului.
+              </p>
+              <a href="caesar_news.html" class="btn btn-outline">Deschide caesar_news.html</a>
+            </div>
+          </div>
+          <div class="card" style="box-shadow: none;">
+            <div class="card-body">
+              <h4 class="card-title">Arhiva Imperium</h4>
+              <p class="card-text" style="margin-bottom: 0.9rem;">
+                Indexul extins al documentelor, tratatelor și notelor de lore.
+              </p>
+              <a href="imperium_arhiva.html" class="btn btn-outline">Deschide imperium_arhiva.html</a>
+            </div>
+          </div>
+          <div class="card" style="box-shadow: none;">
+            <div class="card-body">
+              <h4 class="card-title">Inventar Vizual</h4>
+              <p class="card-text" style="margin-bottom: 0.9rem;">
+                31 de planșe integrate (14 <code>.jpeg</code> + 17 <code>.png</code>) cu zoom interactiv.
+              </p>
+              <button class="btn btn-gold" onclick="openLightbox('Structura.png', 'Inventar complet — 31 fișiere în Site Oficial Imperium')">
+                Inspectează Planșa Principală
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid var(--gold-dim); background: #070605; padding: 2.2rem; text-align: center; color: var(--text-muted); font-size: 0.88rem;">
+    <div style="font-family: var(--font-display); color: var(--gold-bright); letter-spacing: 0.14em; margin-bottom: 0.4rem;">
+      IMPERIUM · EXPO-EXPO · INTEGRATIO SINE DESTRUCTIONE
+    </div>
+    <div>Arhivă oficială locală — 31 resurse vizuale legate (.jpeg &amp; .png).</div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Închide" onclick="closeLightbox(event)">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPT INTERACTIV (TAB-URI & LIGHTBOX) -->
+  <script>
+    document.querySelectorAll('.tabs').forEach(tabGroup => {
+      const buttons = tabGroup.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          const section = tabGroup.parentElement;
+
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          section.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.remove('active');
+          });
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.add('active');
+        });
+      });
+    });
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      img.alt = caption || '';
+      cap.textContent = caption || '';
+      lb.classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      const lb = document.getElementById('lightbox');
+      if (event.target === lb || event.target.classList.contains('lightbox-close')) {
+        lb.classList.remove('open');
+        document.getElementById('lightbox-img').src = '';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+        document.getElementById('lightbox-img').src = '';
+      }
+    });
+  </script>
+</body>
+</html>
+<!-- MODUL ADITIV: LEGATURI RAPIDE CATRE CELE 3 PORTALE HTML -->
+<style>
+  .imperium-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.85rem;
+    background: rgba(11, 9, 8, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+  }
+  .imperium-dock-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: #f2cf66;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    padding-bottom: 0.35rem;
+  }
+  .imperium-dock a {
+    display: block;
+    text-decoration: none;
+    color: #f1e9da;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(26, 21, 17, 0.9);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .imperium-dock a:hover {
+    border-color: #d4af37;
+    color: #f2cf66;
+    background: rgba(212, 175, 55, 0.14);
+    transform: translateX(-3px);
+  }
+  .imperium-dock a.dock-game {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(143, 29, 29, 0.35));
+    border-color: rgba(212, 175, 55, 0.5);
+  }
+  @media (max-width: 600px) {
+    .imperium-dock {
+      right: 10px;
+      bottom: 10px;
+      padding: 0.6rem;
+    }
+  }
+</style>
+
+<nav class="imperium-dock" aria-label="Portale Imperium">
+  <div class="imperium-dock-title">Portale</div>
+  <a href="caesarnews.html">Caesar News</a>
+  <a href="imperiumarhiva.html">Arhiva Imperium</a>
+  <a href="imperiumgame.html" class="dock-game">Imperium Game</a>
+</nav>
+
+<script>
+  // Aliniaza automat linkurile existente din Hub Multivers fara a edita HTML-ul anterior
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a[href="caesar_news.html"]').forEach(a => {
+      a.setAttribute('href', 'caesarnews.html');
+      a.textContent = 'Deschide caesarnews.html';
+    });
+    document.querySelectorAll('a[href="imperium_arhiva.html"]').forEach(a => {
+      a.setAttribute('href', 'imperiumarhiva.html');
+      a.textContent = 'Deschide imperiumarhiva.html';
+    });
+  });
+</script>

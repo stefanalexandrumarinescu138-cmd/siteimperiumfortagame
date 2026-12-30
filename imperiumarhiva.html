@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIUM – Arhiva Oficială a Continentului</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+        :root {
+            --gold-bright: #f3d27a;
+            --gold-mid: #c59b38;
+            --gold-dark: #7a5916;
+            --crimson: #8b1e1e;
+            --crimson-soft: rgba(139, 30, 30, 0.35);
+            --bg-dark: #0e0c0a;
+            --panel-bg: #17130f;
+            --card-bg: #1f1a14;
+            --parchment: #e8d8be;
+            --muted: #a6957e;
+            --border-subtle: rgba(197, 155, 56, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #261d14 0%, #0e0c0a 65%);
+            color: var(--parchment);
+            font-family: 'Crimson Text', Georgia, serif;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ANTET */
+        .archive-header {
+            background: linear-gradient(180deg, #1f1812 0%, #120e0b 100%);
+            border-bottom: 2px solid var(--gold-mid);
+            padding: 28px 24px 20px;
+            text-align: center;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .crest-line {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--gold-mid);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .archive-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(to bottom, #fff2c2 0%, #d4a644 60%, #8c6518 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* MENIU NAVIGARE */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .tab-btn {
+            background: #211b15;
+            border: 1px solid var(--gold-dark);
+            color: var(--parchment);
+            font-family: 'Cinzel', serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 9px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #7a1818 0%, #421212 100%);
+            border-color: var(--gold-bright);
+            color: #fff4d6;
+            box-shadow: 0 0 14px rgba(197, 155, 56, 0.35);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1220px;
+            margin: 30px auto 60px;
+            padding: 0 22px;
+        }
+
+        .section-panel {
+            display: none;
+            background: var(--panel-bg);
+            border: 1px solid var(--gold-mid);
+            padding: 32px;
+            box-shadow: 0 0 36px rgba(0, 0, 0, 0.85);
+        }
+
+        .section-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            color: var(--gold-bright);
+            border-bottom: 1px solid var(--gold-mid);
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+            letter-spacing: 2px;
+        }
+
+        .sub-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            margin: 28px 0 12px;
+            padding-left: 12px;
+            border-left: 3px solid var(--crimson);
+        }
+
+        p.prose {
+            font-size: 1.12rem;
+            margin-bottom: 16px;
+            color: #dfd2bc;
+            text-align: justify;
+        }
+
+        /* BARĂ DE CĂUTARE PENTRU TABELE */
+        .search-bar {
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 14px;
+            background: #100d0a;
+            border: 1px solid var(--gold-mid);
+            color: var(--parchment);
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 10px rgba(243, 210, 122, 0.25);
+        }
+
+        /* TABELE ARHIVĂ */
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 28px;
+            border: 1px solid var(--gold-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+            min-width: 680px;
+        }
+
+        thead {
+            background: linear-gradient(180deg, #2d2318 0%, #1d160f 100%);
+        }
+
+        th {
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            color: var(--gold-bright);
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2px solid var(--gold-mid);
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top;
+            color: #e6d8c0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        tbody tr:hover {
+            background: var(--crimson-soft);
+        }
+
+        /* CARDURI PENTRU LIDERI / GENERALI / TERITORIU */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+
+        .archive-card {
+            background: var(--card-bg);
+            border: 1px solid var(--gold-dark);
+            border-top: 3px solid var(--gold-mid);
+            padding: 18px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .archive-card:hover {
+            border-color: var(--gold-bright);
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.12rem;
+            color: var(--gold-bright);
+            margin-bottom: 4px;
+        }
+
+        .card-role {
+            font-size: 0.9rem;
+            color: #d4a644;
+            font-style: italic;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(197, 155, 56, 0.3);
+            padding-bottom: 6px;
+        }
+
+        .card-meta {
+            font-size: 0.96rem;
+            color: #dfd2bc;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--crimson);
+            border: 1px solid var(--gold-mid);
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            margin-top: 8px;
+            letter-spacing: 0.8px;
+        }
+
+        .archive-footer {
+            text-align: center;
+            padding: 22px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="archive-header">
+        <div class="crest-line">Expo-Expo • Lex, Ferrum, Pax</div>
+        <h1>ARHIVA IMPERIUM</h1>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="openSection('istoria', this)">Istoria</button>
+            <button class="tab-btn" onclick="openSection('datele', this)">Datele</button>
+            <button class="tab-btn" onclick="openSection('lideri', this)">Lideri</button>
+            <button class="tab-btn" onclick="openSection('generali', this)">Conducători și Generali</button>
+            <button class="tab-btn" onclick="openSection('teritoriu', this)">Teritoriu</button>
+        </nav>
+    </header>
+
+    <main class="container">
+	<!-- SECȚIUNEA: DATELE -->
+        <section id="datele" class="section-panel">
+            <h2 class="section-heading">Datele Oficiale ale Arhivei</h2>
+            <p class="prose">
+                Tabelele centrale ale Imperiumului: bilanțul militar al liderilor, fișele complete ale personajelor și comparația nivelului tehnologic între facțiuni. Folosește câmpul de căutare pentru a filtra rapid orice nume sau facțiune.
+            </p>
+
+            <input type="text" class="search-bar" id="data-search" placeholder="Caută lider, personaj sau facțiune..." onkeyup="filterDataTables()">
+
+            <!-- TABEL 1: Bilanțul militar (Tabel istoric Imperium.xlsx) -->
+            <h3 class="sub-heading">1. Bilanțul Militar al Liderilor</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Lider</th>
+                            <th>Victorii</th>
+                            <th>Înfrângeri</th>
+                            <th>Total lupte</th>
+                            <th>Rată de succes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ștefan</td>
+                            <td>60+</td>
+                            <td>~8</td>
+                            <td>~68</td>
+                            <td>≈ 88–90%</td>
+                        </tr>
+                        <tr>
+                            <td>Răzvan</td>
+                            <td>30+</td>
+                            <td>~5</td>
+                            <td>~35</td>
+                            <td>≈ 85%</td>
+                        </tr>
+                        <tr>
+                            <td>Ian</td>
+                            <td>20+</td>
+                            <td>~4</td>
+                            <td>~24</td>
+                            <td>≈ 83%</td>
+                        </tr>
+                        <tr>
+                            <td>Vlad</td>
+                            <td>20+</td>
+                            <td>~5</td>
+                            <td>~25</td>
+                            <td>≈ 80%</td>
+                        </tr>
+                        <tr>
+                            <td>Radu</td>
+                            <td>30+</td>
+                            <td>~10</td>
+                            <td>~40</td>
+                            <td>≈ 75%</td>
+                        </tr>
+                        <tr>
+                            <td>Ianis</td>
+                            <td>~15</td>
+                            <td>(puține)</td>
+                            <td>~17–18</td>
+                            <td>≈ 80–85%</td>
+                        </tr>
+                        <tr>
+                            <td>Andrei (copil, șef de bază)</td>
+                            <td>~10</td>
+                            <td>2</td>
+                            <td>12</td>
+                            <td>≈ 83%</td>
+                        </tr>
+                        <tr>
+                            <td>Iulio</td>
+                            <td>1 😄</td>
+                            <td>~20</td>
+                            <td>~21</td>
+                            <td>≈ 5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TABEL 2: Fișele personajelor (Tabel istoric Imperium 2.xlsx) -->
+            <h3 class="sub-heading">2. Fișele Personajelor</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Personaj</th>
+                            <th>Rol</th>
+                            <th>Competențe &amp; realizări</th>
+                            <th>Defecte</th>
+                            <th>Comentariu amuzant</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ștefan</td>
+                            <td>Conducator si ulterior Imperator Caesar al Imperium</td>
+                            <td>Strateg excelent, organizator, constructor, tehnologie, bibliotecă de strategie</td>
+                            <td>Uneori nebun 😁, cultul personalității</td>
+                            <td>Imperator genial, conservator social și progresist tehnocrat, strateg eficient</td>
+                        </tr>
+                        <tr>
+                            <td>Radu</td>
+                            <td>Dictator absolut, lider de imperiu in formare</td>
+                            <td>Strateg militar, organizator, conducere tiranic, resurse</td>
+                            <td>Brutal, dependent de coaliții, criminal de razboi in termeni actuali</td>
+                            <td>Ca Genghis Khan al lumii tale, lider competent, dar tiran</td>
+                        </tr>
+                        <tr>
+                            <td>Vlad</td>
+                            <td>Mâna dreaptă a lui Radu</td>
+                            <td>Strateg, comandant militar, influență economică</td>
+                            <td>Autoritar, dictator mai mic</td>
+                            <td>Economic și militar competent</td>
+                        </tr>
+                        <tr>
+                            <td>Iulio cel Tampit</td>
+                            <td>Sef de trib, sef de banda, conducator al factiunii rebele declarat proscris</td>
+                            <td>1 victorie, propagandă pentru copii, control al bandei, strange numere mari</td>
+                            <td>Prost, corupt, depravat, bea mult, haotic 😄</td>
+                            <td>"Cancerul" Imperium, barbar anarhist haotic</td>
+                        </tr>
+                        <tr>
+                            <td>Iurin Zevzecul</td>
+                            <td>Conducator barbar anarhist</td>
+                            <td>0 victorii, mită pentru teritoriul feudal</td>
+                            <td>Idiot, aduce anarhia</td>
+                            <td>Proto-feudalism prin incompetență</td>
+                        </tr>
+                        <tr>
+                            <td>Petricus</td>
+                            <td>Mercenar, prizonier reabilitat, asistent strategic al Imperium</td>
+                            <td>Matematică, fizică, astronomie, tehnologie, strategie, filozofia puterii</td>
+                            <td>A rămas prizonier, alcool la bătrânețe</td>
+                            <td>Singurul reabilitat, geniu tragic-comic</td>
+                        </tr>
+                        <tr>
+                            <td>Vlad II</td>
+                            <td>Om alfabetizat sub Iulio</td>
+                            <td>Citire, scriere, aritmetică de bază</td>
+                            <td>Limitat de liderul prost</td>
+                            <td>Singurul capabil dintre oamenii lui Iulio</td>
+                        </tr>
+                        <tr>
+                            <td>Răzvan</td>
+                            <td>Mercenari, apoi lider secundar</td>
+                            <td>Strateg, meșter militar, conducător bande</td>
+                            <td>–</td>
+                            <td>Șeful mercenarilor care au trădat Iulio</td>
+                        </tr>
+                        <tr>
+                            <td>Ian</td>
+                            <td>Lider misterios al coaliției de la lac</td>
+                            <td>Organizare, infiltrare, strategie</td>
+                            <td>Tiranic moderat</td>
+                            <td>Influență mare în Middle</td>
+                        </tr>
+                        <tr>
+                            <td>Alex</td>
+                            <td>lider neo-feudal modern/socialist</td>
+                            <td>Reconstrucție, ordonare, centralizare</td>
+                            <td>Dictator feudal temporar, creștin</td>
+                            <td>Tranziția de la Middle la epoca modernă</td>
+                        </tr>
+                        <tr>
+                            <td>Pekin</td>
+                            <td>Lideri feudal conservatori</td>
+                            <td>Stabilitate militară și politică</td>
+                            <td>Brutal, conservator, fără realizări bune</td>
+                            <td>Medieval savage tipic</td>
+                        </tr>
+                        <tr>
+                            <td>Teofil</td>
+                            <td>Lider religios</td>
+                            <td>Readuce ordinea religioasă, morală</td>
+                            <td>–</td>
+                            <td>Stabilitate feudală</td>
+                        </tr>
+                        <tr>
+                            <td>Andrei</td>
+                            <td>Șef bază, lider din Imperium</td>
+                            <td>10 victorii, 2 înfrângeri, strategie</td>
+                            <td>–</td>
+                            <td>Posibil succesor al lui Ștefan</td>
+                        </tr>
+                        <tr>
+                            <td>Ianis</td>
+                            <td>Strateg / lider secundar</td>
+                            <td>15 victorii</td>
+                            <td>–</td>
+                            <td>Eficiență militară si informationala</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TABEL 3: Nivel tehnologic (Tabel nivel tehnologic.xlsx) -->
+            <h3 class="sub-heading">3. Nivel Tehnologic pe Facțiuni</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Facțiune</th>
+                            <th>Nivel tehnologic</th>
+                            <th>Militar</th>
+                            <th>Infrastructură</th>
+                            <th>Stiință</th>
+                            <th>Organizare</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Imperium–Ștefan</td>
+                            <td>🔝 Avansat (antichitate superioară)</td>
+                            <td>Arme imperiale, baliste, care de luptă (25-35), logistică</td>
+                            <td>Drumuri, forturi, apă curentă, veceu cu apă</td>
+                            <td>Alfabetizare 95%, semi-alfabetizare 5%, cartografie, jocuri de strategie</td>
+                            <td>Centralizată, planificare tehnică</td>
+                        </tr>
+                        <tr>
+                            <td>Fundația–Radu</td>
+                            <td>🟢 Avansat</td>
+                            <td>Armată disciplinată (80), tactici defensive</td>
+                            <td>Baze funcționale, depozite</td>
+                            <td>Alfabetizare mare de 60-70%, administrație</td>
+                            <td>Organizare birocratică</td>
+                        </tr>
+                        <tr>
+                            <td>Fundația–Vlad</td>
+                            <td>🟢 Mediu–avansat</td>
+                            <td>Comandant eficient (20-25)</td>
+                            <td>Fortificații locale</td>
+                            <td>Alfabetizat, tactic</td>
+                            <td>Ierarhic</td>
+                        </tr>
+                        <tr>
+                            <td>Fundația–Ian</td>
+                            <td>🟡 Mediu</td>
+                            <td>Forță stabilă (40-50), defensiv</td>
+                            <td>Infrastructură minimă solidă</td>
+                            <td>Educație parțială</td>
+                            <td>Autoritar moderat</td>
+                        </tr>
+                        <tr>
+                            <td>Imperium-Răzvan</td>
+                            <td>🟢 Avansat (practic)</td>
+                            <td>Mercenari eficienți (30-40)</td>
+                            <td>Mobil, logistică bună</td>
+                            <td>Educație tehnică</td>
+                            <td>Flexibil, meritocratic</td>
+                        </tr>
+                        <tr>
+                            <td>Fundația Rebela-Iulio</td>
+                            <td>🔴 Foarte scăzut</td>
+                            <td>Numere mari (120) dar haotic</td>
+                            <td>Latrine primitive, distrugeri, fântâni contaminate</td>
+                            <td>Alfabetizare 4%, semi-alfabetizare 10%, nepregatire</td>
+                            <td>Haos, decizii impulsive</td>
+                        </tr>
+                        <tr>
+                            <td>Iurin (Middle)</td>
+                            <td>🔴 Scăzut</td>
+                            <td>Fără victorii reale</td>
+                            <td>Colaps infrastructural</td>
+                            <td>Analfabetism ridicat 80%</td>
+                            <td>Anarhic</td>
+                        </tr>
+                        <tr>
+                            <td>Clanul Pekin</td>
+                            <td>🟠 Mediu primitiv</td>
+                            <td>Forță brută (10+)</td>
+                            <td>Feudal, regres</td>
+                            <td>Conservator, religios</td>
+                            <td>Autoritar medieval</td>
+                        </tr>
+                        <tr>
+                            <td>Consiliul Cavalerilor</td>
+                            <td>🟡 Mediu</td>
+                            <td>Cavalerie, tradițional</td>
+                            <td>Întreținere minimă</td>
+                            <td>Educație elitistă</td>
+                            <td>Oligarhic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+		<!-- SECȚIUNEA: ISTORIA -->
+        <section id="istoria" class="section-panel active">
+            <h2 class="section-heading">Istoria Oficială a Imperiumului</h2>
+            <p class="prose">
+                Din adâncurile Mării Primordiale s-au ridicat Cei Patru Titani ai Elementelor, zămislind cele patru continente ale lumii: Lumea Mică (Zona Centrală), Marele Continent, Pământurile Aride și Pământurile Înghețate. În Zona Centrală, Radu a fost cel dintâi care a unificat triburile și a creat piramida administrativă pe trei niveluri (Consiliul Central, Consiliile Regionale și Consiliile Locale), însă după ce a fost înfrânt și subjugat de Marele Rege Vaelen, a devenit un tiran crud.
+            </p>
+            <p class="prose">
+                La doar 14 ani, tânărul strateg Ștefan (Stefanos Alexandrus) a declanșat revolta din Fortul lui Ștefan, eliberând sudul, reparând Drumul Distrus și cucerind fortăreața din Lacul Haosului. Încoronat în Expo-Expo la 16 ani, a abolit sclavia, a pus bazele Panteonului Unit și, alături de Maestrul Lykon și Cercul de Fier, a transformat Imperiumul într-o putere tehnologică și militară. Prin Uniunile Dinastice cu Dacia Liberă (Prințesa Andrada), pactul cu Nordul (Jan Grunwald) și alianța cu Regatul Kemet (Regina Nefertari), Imperiumul a respins invaziile și a adus pacea peste continente — chiar și după episodul comic al lui Iulio cel Tâmpit și al „Asediului Biscuiților”.
+            </p>
+        </section>
+
+        <!-- SECȚIUNEA: LIDERI -->
+        <section id="lideri" class="section-panel">
+            <h2 class="section-heading">Marii Lideri și Dinastii</h2>
+            <div class="cards-grid">
+                <div class="archive-card">
+                    <div class="card-title">Imperator Caesar Stefanos</div>
+                    <div class="card-role">Conducător Suprem • Imperium Central</div>
+                    <p class="card-meta">Abolirea sclaviei, reforma administrativă, Panteonul Unit și doctrina integrării fără distrugere.</p>
+                    <span class="badge">Latină Clasică</span>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Prințesa Andrada</div>
+                    <div class="card-role">Regina Daciei Libere • Uniunea Dacică</div>
+                    <p class="card-meta">A încheiat Uniunea Romano-Dacică (Brez-on) și conduce Garda Montană Dacică.</p>
+                    <span class="badge">Dacova</span>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Regina Nefertari</div>
+                    <div class="card-role">Suverana Regatului Kemet</div>
+                    <p class="card-meta">Alianța strategică cu Imperiumul, asigurând grânarele fluviului și templele științei.</p>
+                    <span class="badge">Egipteană Antică</span>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Marele Rege Vaelen</div>
+                    <div class="card-role">Ul-gan • Imperiul Stepelor</div>
+                    <p class="card-meta">Lider hegemonic al hoardelor de arcași călare, izolat în stepă după Pacea Fluviului.</p>
+                    <span class="badge">Vael-Tengri</span>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Jan Grunwald</div>
+                    <div class="card-role">Mare Duce • Confederația Nordică</div>
+                    <p class="card-meta">Pactul Stejarului Sacru și flota Drakkarelor Mecanizate din Pădurea de Fier.</p>
+                    <span class="badge">Germană Veche</span>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Iulio cel Tâmpit</div>
+                    <div class="card-role">Proscris • Supremum Imperium Adevărat</div>
+                    <p class="card-meta">Sponsorizat de Vaelen; autorul celebrului „Asediu al Biscuiților” și elev model în Temnița de Corecție.</p>
+                    <span class="badge">Jargon Pocit</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA: CONDUCĂTORI ȘI GENERALI -->
+        <section id="generali" class="section-panel">
+            <h2 class="section-heading">Conducători Militari și Generali</h2>
+            <div class="cards-grid">
+                <div class="archive-card">
+                    <div class="card-title">Titus Corvin</div>
+                    <div class="card-role">Magister Militum • Legiunile Imperiale</div>
+                    <p class="card-meta">Reorganizator al legiunilor profesioniste și maestru al formației defensive Testudo.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Maestrul Lykon</div>
+                    <div class="card-role">Arhitect Șef &amp; Inginer Imperial</div>
+                    <p class="card-meta">Creatorul cupolei din Expo-Expo, al arbaletelor cu repetiție, apeductelor și carelor cu abur.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Helena Cassia</div>
+                    <div class="card-role">Amiral al Flotei Imperiale</div>
+                    <p class="card-meta">A condus expedițiile transcontinentale și a semnat Tratatul Mirodeniilor.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Kaelen din Umbre</div>
+                    <div class="card-role">Maestru al Spionajului</div>
+                    <p class="card-meta">Coordonatorul rețelei de informații și cifrare a mesajelor Imperiumului.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECȚIUNEA: TERITORIU -->
+        <section id="teritoriu" class="section-panel">
+            <h2 class="section-heading">Teritoriile celor Patru Continente</h2>
+            <div class="cards-grid">
+                <div class="archive-card">
+                    <div class="card-title">Expo-Expo &amp; Lumea Mică</div>
+                    <div class="card-role">Inima Imperiumului</div>
+                    <p class="card-meta">Include Fortul lui Ștefan, Lacul Haosului, Drumul Distrus (reparat) și capitala imperială.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Dacia Liberă</div>
+                    <div class="card-role">Munții Carpați • Marele Continent</div>
+                    <p class="card-meta">Cetăți montane inexpugnabile, mine bogate și Garda Montană Dacică.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Ținutul Nordului (Pădurea de Fier)</div>
+                    <div class="card-role">Confederația Nordică</div>
+                    <p class="card-meta">Codri deși, fiorduri înghețate și sanctuarul Stejarului Sacru.</p>
+                </div>
+                <div class="archive-card">
+                    <div class="card-title">Regatul Kemet</div>
+                    <div class="card-role">Valea Fluviului • Pământurile Aride</div>
+                    <p class="card-meta">Grânarul lumii antice, temple astronomice și porturi comerciale esențiale.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="archive-footer">
+        Arhiva Imperială • Expo-Expo • Toate datele sunt validate de Consiliul Central
+    </footer>
+
+    <script>
+        // 1. NAVIGARE ÎNTRE SECȚIUNI (Face toate butoanele funcționale)
+        function openSection(sectionId, btn) {
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        // 2. DATE IMAGINATE: INVENȚII & DESCOPERIRI DIN LUMEA IMPERIUM
+        const inventionsData = [
+            {
+                nume: "Cupola de Sticlă și Oțel",
+                categorie: "Arhitectură & Inginerie",
+                facțiune: "Imperium–Ștefan (Lykon)",
+                impact: "Simbolul capitalei Expo-Expo; oferă protecție climatică și prestigiu imperial.",
+                epoca: "Epoca de Aur (Actul III)"
+            },
+            {
+                nume: "Arbaleta cu Repetiție",
+                categorie: "Armament Avansat",
+                facțiune: "Imperium–Ștefan (Lykon)",
+                impact: "Crește rata de tragere a cohortelor imperiale și sparge asediile lui Radu.",
+                epoca: "Actul III"
+            },
+            {
+                nume: "Motorul Primitiv cu Abur & Care Blindate",
+                categorie: "Propulsie & Logistică",
+                facțiune: "Imperium–Ștefan (Lykon)",
+                impact: "Transformă războiul de uzură din stepa lui Vaelen în manevre rapide.",
+                epoca: "Actul VI"
+            },
+            {
+                nume: "Apeductele & Veceul cu Apă Curentă",
+                categorie: "Infrastructură & Igienă",
+                facțiune: "Imperium–Ștefan",
+                impact: "Alfabetizare și sănătate publică superioare (95%); contrast total cu latrinele lui Iulio.",
+                epoca: "Era Reformelor"
+            },
+            {
+                nume: "Oțelul Meteoritic & Uleiul de Leviatan",
+                categorie: "Descoperire Resurse",
+                facțiune: "Expediția Nordică (Grunwald & Andrada)",
+                impact: "Armuri indestructibile și combustibil de mare putere pentru flote și mașinării.",
+                epoca: "Actul VII"
+            },
+            {
+                nume: "Focul Lichid Alchimic",
+                categorie: "Chimie & Război Naval",
+                facțiune: "Regatul Kemet & Imperium",
+                impact: "Armă incendiară care arde pe apă, asigurând dominația pe fluviu și mare.",
+                epoca: "Actul VIII"
+            },
+            {
+                nume: "Drakkarele Mecanizate",
+                categorie: "Navigație Transcontinentală",
+                facțiune: "Confederația Nordică",
+                impact: "Permit traversarea fiordurilor înghețate și comerțul cu Pământurile Aride.",
+                epoca: "Actul V–VII"
+            },
+            {
+                nume: "Statuia Sculptată în Unt & Căruța Argintie",
+                categorie: "Pseudo-invenție (Eșec)",
+                facțiune: "Fundația Rebelă–Iulio",
+                impact: "Se topește la soare; Iulio credea că măgarii vopsiți sunt tancuri cu abur.",
+                epoca: "Epilogul Comic"
+            }
+        ];
+
+        // Injectare automată a Tabelului 4 direct în secțiunea #datele
+        function renderInventionsTable() {
+            const dateSection = document.getElementById('datele');
+            if (!dateSection) return;
+
+            const heading = document.createElement('h3');
+            heading.className = 'sub-heading';
+            heading.textContent = '4. Invenții și Descoperiri ale Lumii Imperium';
+
+            const wrap = document.createElement('div');
+            wrap.className = 'table-wrap';
+
+            let rowsHtml = '';
+            inventionsData.forEach(item => {
+                rowsHtml += `
+                    <tr>
+                        <td><strong>${item.nume}</strong></td>
+                        <td>${item.categorie}</td>
+                        <td>${item.facțiune}</td>
+                        <td>${item.impact}</td>
+                        <td>${item.epoca}</td>
+                    </tr>
+                `;
+            });
+
+            wrap.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invenție / Descoperire</th>
+                            <th>Categorie</th>
+                            <th>Autor / Facțiune</th>
+                            <th>Impact Strategic</th>
+                            <th>Epocă</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+
+            dateSection.appendChild(heading);
+            dateSection.appendChild(wrap);
+        }
+
+        // 3. CĂUTARE LIVE ÎN TOATE CELE 4 TABELE DIN DATELE
+        function filterDataTables() {
+            const query = document.getElementById('data-search').value.toLowerCase();
+            document.querySelectorAll('#datele .data-table tbody tr').forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // Inițializare automată la încărcarea paginii
+        renderInventionsTable();
+    </script>
+</body>
+</html><h3 class="sub-heading">Strategia, Activitatea și Organizarea Fiecărei Facțiuni</h3>
+            <p class="prose">
+                Dincolo de granițe și resurse, fiecare mare putere din lumea <strong>Imperium</strong> și-a dezvoltat propria doctrină militară, mod de operare și structură internă — de la administrația centralizată din Expo-Expo până la haosul total al lui Iulio.
+            </p>
+
+            <div class="cards-grid">
+                <div class="archive-card">
+                    <div class="card-title">Imperium Central (Ștefan)</div>
+                    <div class="card-role">Doctrină: Integrare fără distrugere &amp; Tehnocrație</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Folosea legiuni profesioniste, baliste, arbalete cu repetiție și care blindate cu abur, mizând pe disciplină, logistică și alianțe dinastice în locul masacrelor inutile.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Construiau drumuri pavate, apeducte, școli (95% alfabetizare), rețele de spionaj și Marele Panteon Unit din Expo-Expo.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Piramidă centralizată pe trei niveluri (Consiliul Central, Regionale și Locale cu alegeri libere), condusă de Stefanos și Cercul de Fier.</p>
+                    <span class="badge">Latină • Centralizat</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Fundația lui Radu &amp; Vlad</div>
+                    <div class="card-role">Doctrină: Control Total &amp; Birocrație Tiranică</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Apărare în adâncime bazată pe cetăți de piatră (precum Lacul Haosului), război dur de suprimare și coaliții forțate pentru strângerea tributului.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Ridicau primele fortificații și depozite strategice, mențineau o armată disciplinată de ~80 de oameni și strângeau biruri grele pentru a plăti vasalitatea față de Vaelen.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Ierarhie birocratică rigidă și dictatorială — Radu la vârf, Vlad ca mână dreaptă economică și militară, cu 60–70% alfabetizare administrativă.</p>
+                    <span class="badge">Birocratic • Autoritar</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Dacia Liberă (Prințesa Andrada)</div>
+                    <div class="card-role">Doctrină: Război Montan &amp; Apărare Neînfricată</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Valorificau terenul accidentat al Munților Carpați prin ambuscade nocturne, fortificații naturale și șarje furibunde ale Gărzii Montane Dacice.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Păzeau trecătorile, exploatau minele din munți și își apărau sanctuarele lui Zamolxion până la Uniunea Dinastică (Brez-on) cu Stefanos.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Regat montan unit în jurul cetăților de piatră (Dava), condus de dinastia Andradei și de căpeteniile războinicilor.</p>
+                    <span class="badge">Dacova • Montan</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Confederația Nordică (Jan Grunwald)</div>
+                    <div class="card-role">Doctrină: Zid de Scuturi &amp; Flote Mecanizate</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Blocau drumurile prin pădurile dese și mlaștini folosind formația <em>Schildwall</em>, iar pe mare dominau fiordurile înghețate cu Drakkare Mecanizate.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Controlau comerțul cu lemn, fier și ulterior Oțel Meteoritic și Ulei de Leviatan, protejând sanctuarul Stejarului Sacru.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Confederație liberă de clanuri (Jarl-i și Krieger-i) care luau deciziile majore în adunarea <em>Thing</em>, sub conducerea lui Jan Grunwald.</p>
+                    <span class="badge">Germană Veche • Confederație</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Imperiul Stepelor (Marele Rege Vaelen)</div>
+                    <div class="card-role">Doctrină: Mobilitate Absolută &amp; Război de Uzură</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Evitau lupta directă cu infanteria grea; foloseau arcași călare, retrageri simulate (<em>Gash-at!</em>) și catafracți pentru a epuiza inamicul, apoi recurgeau la subversiune financiară.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Impuneau tribut și vasalitate regatelor vecine (precum Radu) și sponsorizau rebeli (precum Iulio) după ce au pierdut coastele.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Hegemonie nomadă condusă de <em>Ul-gan</em> (Marele Rege) și adunarea căpeteniilor din stepă (<em>Kurultai</em>), fără capitale permanente de piatră.</p>
+                    <span class="badge">Vael-Tengri • Hegemonie</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Regatul Kemet (Regina Nefertari)</div>
+                    <div class="card-role">Doctrină: Diplomație Sacră &amp; Dominația Fluviului</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Apărarea vadurilor și a porturilor fluviului cu flote fluviale, călăreți rapizi și foc lichid alchimic, combinată cu spionaj și alianțe inteligente.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Gestionau grânarele lumii antice, templele astronomice și rutele comerciale dintre Pământurile Aride și Expo-Expo.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Monarhie teocratică centralizată pe malul fluviului, unde preoții, scribii și armata răspundeau în fața Casei Mari (<em>Per-Aa</em>).</p>
+                    <span class="badge">Egipteană Antică • Teocratic</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Mercenarii lui Răzvan &amp; Coaliția lui Ian</div>
+                    <div class="card-role">Doctrină: Flexibilitate, Infiltrare &amp; Meritocrație</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Răzvan miza pe mobilitate, atacuri rapide și trădarea liderilor incompetenți (precum Iulio); Ian folosea infiltrarea, războiul informațional și defensiva stabilă la lac.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Răzvan oferea forță militară eficientă (30–40 luptători antrenați) cu logistică bună; Ian controla echilibrul și rutele din zona <em>Middle</em>.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Companii meritocratice și pragmatice (Răzvan) și structură autoritar-moderată bazată pe informații și loialitate (Ian).</p>
+                    <span class="badge">Pragmatic • Meritocratic</span>
+                </div>
+
+                <div class="archive-card">
+                    <div class="card-title">Fundația Rebelă (Iulio cel Tâmpit)</div>
+                    <div class="card-role">Doctrină: Haos Total &amp; „Asediul Biscuiților”</div>
+                    <p class="card-meta"><strong>Strategie:</strong> Strângeau mulțimi mari și dezorganizate (~120 de oameni) care atacau la întâmplare cu bolovani, căruțe vopsite argintiu și saci de biscuiți.</p>
+                    <p class="card-meta"><strong>Ce făceau:</strong> Risipeau aurul primit de la Vaelen pe chefuri, statui din unt, latrine primitive și propagandă pentru copii.</p>
+                    <p class="card-meta"><strong>Organizare:</strong> Anarhie absolută (4% alfabetizare — practic doar Vlad II știa să scrie și să socotească), decizii impulsive luate la beție și eșec total.</p>
+                    <span class="badge">Jargon Pocit • Haotic</span>
+                </div>
+            </div>
